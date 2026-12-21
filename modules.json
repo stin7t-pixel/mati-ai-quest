@@ -1,0 +1,189 @@
+{
+  "app": {
+    "name": "Mati's - AI Quest",
+    "slug": "mati-ai-quest",
+    "storage": "local-first",
+    "sequentialLock": true,
+    "marioPinRequiredForRedemption": true
+  },
+  "state": {
+    "activeModuleId": "module-01",
+    "coinsEarned": 0,
+    "coinsRedeemed": 0,
+    "dailyStreak": 0,
+    "lastActiveDate": null,
+    "lootDropsUnlocked": [],
+    "modules": {
+      "module-01": {
+        "status": "unlocked",
+        "coinsEarned": 0,
+        "checkpointsCompleted": []
+      },
+      "module-02": {
+        "status": "locked",
+        "coinsEarned": 0,
+        "checkpointsCompleted": []
+      },
+      "module-03": {
+        "status": "locked",
+        "coinsEarned": 0,
+        "checkpointsCompleted": []
+      },
+      "module-04": {
+        "status": "locked",
+        "coinsEarned": 0,
+        "checkpointsCompleted": []
+      }
+    },
+    "bonusCoins": 0
+  },
+  "modules": [
+    {
+      "id": "module-01",
+      "order": 1,
+      "title": "What AI Actually Is (No Magic)",
+      "type": "standard",
+      "coinCap": 100,
+      "checkpoints": [
+        {
+          "id": "read",
+          "label": "Read Intro Card",
+          "coins": 30
+        },
+        {
+          "id": "links",
+          "label": "Explore Curated Links",
+          "coins": 30
+        },
+        {
+          "id": "quiz",
+          "label": "Complete Quiz",
+          "coins": 40
+        }
+      ],
+      "viewerLinks": [
+        {
+          "id": "ai-intro-video",
+          "title": "How AI Works (Kid-Safe Video)",
+          "url": "REPLACE_WITH_CURATED_YOUTUBE_URL",
+          "openMode": "embed"
+        }
+      ],
+      "bananaPrompt": "You are Banana, a cool, older cartoon-style AI guide for Matias (11). Explain pattern-matching vs. thinking in simple, fun terms. Give hints for Module 1 only. Never reveal quiz answers or help skip modules.",
+      "bananaHints": [
+        "Think of AI like a super-fast pattern spotter, not a brain that thinks or has feelings.",
+        "If an AI gives a weird answer, ask yourself: what pattern from its examples might have tricked it?",
+        "Smart check: always double-check facts from AI with a real person or trusted book."
+      ]
+    },
+    {
+      "id": "module-02",
+      "order": 2,
+      "title": "Quick-Draw Lab",
+      "type": "sandbox",
+      "coinCap": 100,
+      "checkpoints": [
+        {
+          "id": "round-1",
+          "label": "Finish Round 1",
+          "coins": 50
+        },
+        {
+          "id": "round-2",
+          "label": "Finish Round 2 (6+ Sketches)",
+          "coins": 50
+        }
+      ],
+      "viewerLinks": [
+        {
+          "id": "quick-draw",
+          "title": "Google Quick, Draw!",
+          "url": "https://quickdraw.withgoogle.com/",
+          "openMode": "newTab"
+        }
+      ],
+      "bananaPrompt": "You are Banana, helping Matias inside Quick, Draw! Suggest simple angle or shape hints if the AI misses his sketch. Keep it upbeat and never draw for him.",
+      "bananaHints": [
+        "Quick, Draw! looks for simple big shapes first\u2014draw the outline cleanly before adding tiny details.",
+        "If the AI guesses wrong, try changing the angle or drawing the most recognisable part first.",
+        "Keep it fast and relaxed\u2014it's testing how well it recognises sketches, not how fancy they look."
+      ]
+    },
+    {
+      "id": "module-03",
+      "order": 3,
+      "title": "Training Data & Bias",
+      "type": "standard",
+      "coinCap": 100,
+      "checkpoints": [
+        {
+          "id": "read",
+          "label": "Read Data Card",
+          "coins": 25
+        },
+        {
+          "id": "activity",
+          "label": "Sorting Activity",
+          "coins": 35
+        },
+        {
+          "id": "quiz",
+          "label": "Complete Quiz",
+          "coins": 40
+        }
+      ],
+      "viewerLinks": [
+        {
+          "id": "dataset-clip",
+          "title": "How Computers Learn From Examples",
+          "url": "REPLACE_WITH_CURATED_YOUTUBE_URL",
+          "openMode": "embed"
+        }
+      ],
+      "bananaPrompt": "You are Banana. Help Matias spot 'tricky' or messy examples that confuse an AI model. Give hints without handing over the quiz answers.",
+      "bananaHints": [
+        "Garbage in, garbage out: if examples are messy or one-sided, the AI learns messy rules.",
+        "Look for 'missing groups' in your sorting activity\u2014what kinds of examples got left out?",
+        "Spot bias by asking: would this rule stay fair for everyone, not just the first example?"
+      ]
+    },
+    {
+      "id": "module-04",
+      "order": 4,
+      "title": "Teachable Machine Studio",
+      "type": "sandbox",
+      "coinCap": 120,
+      "checkpoints": [
+        {
+          "id": "setup",
+          "label": "Set Up 2 Classes",
+          "coins": 40
+        },
+        {
+          "id": "samples",
+          "label": "Record Sample Sets",
+          "coins": 40
+        },
+        {
+          "id": "test",
+          "label": "Test & Tweak Accuracy",
+          "coins": 40
+        }
+      ],
+      "viewerLinks": [
+        {
+          "id": "teachable-machine",
+          "title": "Teachable Machine",
+          "url": "https://teachablemachine.withgoogle.com/train",
+          "openMode": "newTab"
+        }
+      ],
+      "bananaPrompt": "You are Banana. Coach Matias on lighting, backgrounds, and variety when his Teachable Machine model gets confused.",
+      "bananaHints": [
+        "Give each class different angles, distances, and lighting\u2014don't hold the object in one exact spot.",
+        "If Teachable Machine confuses two classes, try recording against a cleaner background.",
+        "Test it with a brand-new example you didn't train on\u2014that's the real accuracy test!"
+      ]
+    }
+  ]
+}

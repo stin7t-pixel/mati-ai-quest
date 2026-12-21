@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mati's - AI Quest</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #e7eef6;
+      --muted: #9aafc2;
+      --card: rgba(16, 24, 34, 0.18);
+      --card-raised: rgba(30, 42, 56, 0.94);
+      --line: rgba(93, 222, 160, 0.22);
+      --line-subtle: rgba(148, 163, 184, 0.22);
+      --open: #5ddea0;
+      --locked: #8b98a6;
+      --yellow: #f6c445;
+      --danger: #ff8b8b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(11, 16, 23, 0.35) 0%, rgba(11, 16, 23, 0.78) 42%, rgba(11, 16, 23, 0.92) 100%),
+        url("assets/fortnite-bg.jpg") top center / cover fixed no-repeat,
+        #0d131b;
+    }
+
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 290px 20px 48px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 88px auto;
+      gap: 16px;
+      align-items: center;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto 18px;
+      padding: 12px 18px;
+      background: rgba(13, 19, 27, 0.18);
+      border: 1px solid var(--line-subtle);
+      border-radius: 20px;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+     }
+
+    .banana-frame {
+      width: 88px;
+      height: 108px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(246, 196, 69, 0.35);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      display: grid;
+      place-items: center;
+     }
+
+    .banana {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      opacity: 0.95;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    .tagline,
+    .notice,
+    .stat span,
+    article p,
+    #pin-help,
+    #pin-error,
+    #module-meta,
+    .checkpoint-coins {
+      color: var(--muted);
+    }
+
+    .tagline {
+      margin: 0 0 12px;
+      font-size: 1.02rem;
+      color: var(--ink);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      color: #1a1404;
+      background: var(--yellow);
+    }
+
+    button.secondary {
+      color: var(--ink);
+      background: var(--card-raised);
+      box-shadow: inset 0 0 0 1px var(--line-subtle);
+    }
+
+    .notice {
+      min-height: 1.2em;
+      margin: 10px 0 0;
+      font-size: 0.9rem;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 16px;
+     }
+
+    .stat,
+    article,
+    .error {
+      background: var(--card);
+      border: 1px solid var(--line-subtle);
+      border-radius: 16px;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .stat {
+     padding: 10px 16px;
+     text-align: center;
+     min-width: 130px;
+    }
+
+    .stat strong { display: block; font-size: 1.2rem; color: var(--ink); }
+
+    #modules { display: grid; gap: 12px; }
+
+    article {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 16px;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    article.unlocked {
+      border-color: #1f6b45;
+      cursor: pointer;
+    }
+
+    article.unlocked:hover,
+    article.unlocked:focus-visible {
+      border-color: var(--open);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .badge {
+      min-width: 52px;
+      height: 52px;
+      padding: 0 8px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      background: #143226;
+      color: var(--open);
+    }
+
+    article.locked .badge {
+      background: #242b33;
+      color: var(--locked);
+    }
+
+    h2 { margin: 0 0 4px; font-size: 1.1rem; }
+
+    p { margin: 0; }
+
+    .status {
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.78rem;
+    }
+
+    article.unlocked .status { color: var(--open); }
+    article.locked .status { color: var(--locked); }
+
+    .error { padding: 16px; }
+
+    dialog {
+      width: min(460px, calc(100% - 32px));
+      padding: 22px;
+      color: var(--ink);
+      background: #141c27;
+      border: 1px solid var(--line-subtle);
+      border-radius: 18px;
+    }
+
+    dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
+
+    dialog h2 { margin-bottom: 8px; }
+
+    #pin-help,
+    #module-meta { margin-bottom: 16px; }
+
+    .digits {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .digits input {
+      width: 52px;
+      height: 58px;
+      text-align: center;
+      font: inherit;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--ink);
+      background: #0d131b;
+      border: 1px solid var(--line-subtle);
+      border-radius: 12px;
+    }
+
+    .digits input:focus {
+      outline: 2px solid var(--yellow);
+      border-color: transparent;
+    }
+
+    #pin-error {
+      min-height: 1.3em;
+      margin: 0 0 14px;
+      color: var(--danger);
+    }
+
+    .checkpoints {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .checkpoint-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: #0d131b;
+      border: 1px solid var(--line-subtle);
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .checkpoint-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--open);
+      cursor: pointer;
+    }
+
+    .checkpoint-label {
+      flex: 1;
+      font-weight: 600;
+    }
+
+    .checkpoint-coins {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--yellow);
+    }
+
+    .reward-balance {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .reward-pill {
+      padding: 10px 12px;
+      background: #0d131b;
+      border: 1px solid var(--line-subtle);
+      border-radius: 12px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .reward-pill strong {
+      display: block;
+      margin-top: 2px;
+      font-size: 1.25rem;
+      color: var(--yellow);
+    }
+
+    .reward-presets {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .reward-presets button {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      text-align: left;
+    }
+
+    .reward-presets button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .custom-redeem {
+      display: grid;
+      grid-template-columns: 92px 1fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .custom-redeem input {
+      padding: 10px 12px;
+      font: inherit;
+      color: var(--ink);
+      background: #0d131b;
+      border: 1px solid var(--line-subtle);
+      border-radius: 12px;
+    }
+
+    .custom-redeem input:focus {
+      outline: 2px solid var(--yellow);
+      border-color: transparent;
+    }
+
+    #reward-error {
+      min-height: 1.3em;
+      margin: 0 0 12px;
+      color: var(--danger);
+      font-size: 0.9rem;
+    }
+
+    .redeem-history {
+      margin: 0 0 16px;
+      padding: 10px 12px;
+      max-height: 140px;
+      overflow-y: auto;
+      background: #0d131b;
+      border: 1px solid var(--line-subtle);
+      border-radius: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .redeem-history-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .redeem-history-item:last-child {
+      border-bottom: 0;
+    }
+
+    .links-section {
+      margin-bottom: 18px;
+    }
+
+    .links-heading {
+      margin: 0 0 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      background: #0d131b;
+      border: 1px solid var(--line-subtle);
+      border-radius: 12px;
+    }
+
+    .link-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .link-title {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .link-item.placeholder .link-title {
+      color: var(--muted);
+    }
+
+    .link-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+    }
+
+    #viewer-dialog {
+      width: min(960px, calc(100% - 24px));
+      height: min(86vh, 760px);
+      padding: 0;
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+    }
+
+    #viewer-dialog[open] {
+      display: flex;
+    }
+
+    .viewer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #0d131b;
+      border-bottom: 1px solid var(--line-subtle);
+      flex-wrap: wrap;
+    }
+
+    .viewer-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .viewer-hint {
+      margin: 0;
+      padding: 6px 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: rgba(13, 19, 27, 0.85);
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .viewer-frame {
+      flex: 1;
+      width: 100%;
+      border: 0;
+      background: #0b1017;
+    }
+
+    .banana-tip-card {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      background: rgba(246, 196, 69, 0.08);
+      border: 1px solid rgba(246, 196, 69, 0.32);
+      border-radius: 14px;
+    }
+
+    .banana-tip-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      object-position: center top;
+      border: 1px solid rgba(246, 196, 69, 0.4);
+    }
+
+    .banana-tip-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--yellow);
+      margin-bottom: 2px;
+    }
+
+    .banana-tip-text {
+      font-size: 0.9rem;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    #loot-dialog {
+      text-align: center;
+    }
+
+    .loot-badge {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #1a1404;
+      background: var(--yellow);
+    }
+
+    .loot-copy {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    @media (max-width: 640px) {
+      main { padding-top: 110px; }
+      header { grid-template-columns: 84px 1fr; padding: 14px; }
+      .banana-frame { width: 84px; height: 104px; }
+      article { grid-template-columns: auto 1fr; }
+      .status { grid-column: 2; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="banana-frame">
+        <img
+          class="banana"
+          src="assets/Gemini_Generated_Image_c560bee7c1ff10db.jpeg"
+          alt="Banana, a cartoon banana guide waving"
+        >
+      </div>
+      <div>
+        <h1 id="app-name" class="visually-hidden">Mati's - AI Quest</h1>
+        <p class="tagline" id="tagline">Loading modules…</p>
+        <div class="actions">
+          <button type="button" id="pin-button">PIN</button>
+          <button type="button" class="secondary" id="export-button">Export</button>
+          <button type="button" class="secondary" id="import-button">Import</button>
+        </div>
+        <p class="notice" id="notice" role="status"></p>
+      </div>
+    </header>
+
+    <section class="stats" id="stats" hidden>
+      <div class="stat">Coins Earned<strong id="coins-earned">0</strong></div>
+      <div class="stat">Available<strong id="coins-available">0</strong></div>
+      <div class="stat">Redeemed<strong id="coins-redeemed">0</strong></div>
+      <div class="stat">Daily Streak<strong id="daily-streak">0</strong></div>
+      <div class="stat">Reward Gate<strong id="gate-status">Closed</strong></div>
+    </section>
+
+    <section id="modules" aria-live="polite"></section>
+  </main>
+
+  <dialog id="pin-dialog" aria-labelledby="pin-title">
+    <form id="pin-form">
+      <h2 id="pin-title">Mario's reward gate</h2>
+      <p id="pin-help">Enter the 4-digit PIN to open Mario's reward gate.</p>
+      <div class="digits" id="pin-digits"></div>
+      <p id="confirm-label" hidden>Confirm PIN</p>
+      <div class="digits" id="pin-confirm-digits" hidden></div>
+      <p id="pin-error" role="alert"></p>
+      <div class="actions">
+        <button type="submit" id="pin-submit">Unlock</button>
+        <button type="button" class="secondary" id="pin-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="module-dialog" aria-labelledby="module-title">
+    <h2 id="module-title">Module</h2>
+    <p id="module-meta"></p>
+    <div class="banana-tip-card" id="banana-tip-card" hidden>
+      <img class="banana-tip-avatar" src="assets/Gemini_Generated_Image_c560bee7c1ff10db.jpeg" alt="Banana guide">
+      <div>
+        <span class="banana-tip-label" id="banana-tip-label">Banana's Tip 1/3</span>
+        <span class="banana-tip-text" id="banana-tip-text"></span>
+      </div>
+      <button type="button" class="secondary" id="banana-next-tip">Next Tip</button>
+    </div>
+    <div class="checkpoints" id="checkpoint-list"></div>
+    <div class="links-section" id="module-links-section" hidden>
+      <p class="links-heading">Explore &amp; Try It</p>
+      <div id="module-links"></div>
+    </div>
+    <div class="actions">
+      <button type="button" id="module-close">Done</button>
+    </div>
+  </dialog>
+
+  <dialog id="viewer-dialog" aria-labelledby="viewer-title">
+    <div class="viewer-bar">
+      <button type="button" id="viewer-back">&larr; Back to Quest</button>
+      <h2 class="viewer-title" id="viewer-title">Viewer</h2>
+      <a id="viewer-external" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+        <button type="button" class="secondary">Open in New Tab</button>
+      </a>
+    </div>
+    <p class="viewer-hint">If a site shows blank inside this viewer, tap <strong>Open in New Tab</strong>&mdash;then come right back to Quest.</p>
+    <iframe
+      id="viewer-frame"
+      class="viewer-frame"
+      title="Curated Quest Resource"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+    ></iframe>
+  </dialog>
+
+  <dialog id="reward-dialog" aria-labelledby="reward-title">
+    <h2 id="reward-title">Mario's Reward Gate</h2>
+    <div class="reward-balance">
+      <div class="reward-pill">Available Coins<strong id="reward-available">0</strong></div>
+      <div class="reward-pill">Total Redeemed<strong id="reward-redeemed">0</strong></div>
+    </div>
+    <div class="reward-presets" id="reward-presets">
+      <button type="button" class="secondary" data-amount="25" data-label="5 min bonus"><span>5 min bonus</span><span>-25 coins</span></button>
+      <button type="button" class="secondary" data-amount="50" data-label="10 min gaming"><span>10 min gaming</span><span>-50 coins</span></button>
+      <button type="button" class="secondary" data-amount="100" data-label="20 min gaming / treat"><span>20 min gaming / treat</span><span>-100 coins</span></button>
+    </div>
+    <form id="custom-redeem-form" class="custom-redeem">
+      <input type="number" id="custom-amount" min="1" step="1" placeholder="Coins" aria-label="Custom coin amount">
+      <input type="text" id="custom-label" placeholder="Reward note (optional)" aria-label="Reward note">
+      <button type="submit">Redeem</button>
+    </form>
+    <p id="reward-error" role="alert"></p>
+    <div class="redeem-history" id="redeem-history"></div>
+    <div class="actions">
+      <button type="button" id="reward-lock">Lock Gate &amp; Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="loot-dialog" aria-labelledby="loot-title">
+    <span class="loot-badge">Loot Drop Unlocked!</span>
+    <h2 id="loot-title">3 Modules Complete</h2>
+    <p class="loot-copy" id="loot-copy">Nice work, Mati! Banana stashed <strong>+50 bonus coins</strong> for finishing Module 3.</p>
+    <div class="actions" style="justify-content:center;">
+      <button type="button" id="loot-claim">Claim +50 Coins</button>
+    </div>
+  </dialog>
+
+  <input id="import-file" type="file" accept="application/json,.json" hidden>
+
+  <script>
+    var STORAGE_KEY = "mati-ai-quest";
+    var PIN_KEY = "mati-ai-quest-mario-pin";
+    var quest = null;
+    var gateOpen = false;
+    var notice = document.querySelector("#notice");
+    var pinDialog = document.querySelector("#pin-dialog");
+    var moduleDialog = document.querySelector("#module-dialog");
+    var rewardDialog = document.querySelector("#reward-dialog");
+    var viewerDialog = document.querySelector("#viewer-dialog");
+    var viewerFrame = document.querySelector("#viewer-frame");
+    var lootDialog = document.querySelector("#loot-dialog");
+    var activeHints = [];
+    var activeHintIndex = 0;
+
+    function say(message) {
+      notice.textContent = message;
+    }
+
+    function saveQuest() {
+      if (!quest) return;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(quest));
+    }
+
+    function makeDigitInputs(container, label) {
+      for (var i = 1; i <= 4; i += 1) {
+        var input = document.createElement("input");
+        input.type = "text";
+        input.inputMode = "numeric";
+        input.maxLength = 1;
+        input.autocomplete = "off";
+        input.setAttribute("aria-label", label + " digit " + i);
+        input.addEventListener("input", onDigitInput);
+        input.addEventListener("keydown", onDigitKeydown);
+        input.addEventListener("paste", onDigitPaste);
+        container.append(input);
+      }
+    }
+
+    function onDigitInput(event) {
+      var input = event.target;
+      input.value = input.value.replace(/\D/g, "").slice(-1);
+      if (input.value && input.nextElementSibling) {
+        input.nextElementSibling.focus();
+      }
+    }
+
+    function onDigitKeydown(event) {
+      if (event.key === "Backspace" && !event.target.value && event.target.previousElementSibling) {
+        event.target.previousElementSibling.focus();
+      }
+    }
+
+    function onDigitPaste(event) {
+      var text = (event.clipboardData || window.clipboardData).getData("text").replace(/\D/g, "").slice(0, 4);
+      if (!text) return;
+      event.preventDefault();
+      var inputs = event.target.parentElement.querySelectorAll("input");
+      for (var i = 0; i < inputs.length; i += 1) {
+        inputs[i].value = text.charAt(i) || "";
+      }
+      inputs[Math.min(text.length, inputs.length) - 1].focus();
+    }
+
+    function readDigits(container) {
+      return Array.prototype.map.call(container.querySelectorAll("input"), function (input) {
+        return input.value;
+      }).join("");
+    }
+
+    function clearDigits(container) {
+      container.querySelectorAll("input").forEach(function (input) {
+        input.value = "";
+      });
+    }
+
+    function isQuest(data) {
+      return Boolean(
+        data &&
+        data.app &&
+        data.state &&
+        data.state.modules &&
+        Array.isArray(data.modules) &&
+        data.modules.length > 0
+      );
+    }
+
+    function savedQuest() {
+      try {
+        var parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        return isQuest(parsed) ? parsed : null;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function sortedModules(data) {
+      return data.modules.slice().sort(function (a, b) {
+        return a.order - b.order;
+      });
+    }
+
+    function recalculateTotals() {
+      var totalCoins = 0;
+      var modules = sortedModules(quest);
+
+      modules.forEach(function (mod) {
+        var progress = quest.state.modules[mod.id] || {
+          status: "locked",
+          coinsEarned: 0,
+          checkpointsCompleted: []
+        };
+        var completed = Array.isArray(progress.checkpointsCompleted)
+          ? progress.checkpointsCompleted
+          : [];
+
+        var modCoins = 0;
+        mod.checkpoints.forEach(function (cp) {
+          if (completed.indexOf(cp.id) !== -1) {
+            modCoins += cp.coins;
+          }
+        });
+
+        progress.coinsEarned = Math.min(modCoins, mod.coinCap);
+        progress.checkpointsCompleted = completed;
+        quest.state.modules[mod.id] = progress;
+        totalCoins += progress.coinsEarned;
+      });
+
+      quest.state.bonusCoins = Math.max(0, Number(quest.state.bonusCoins) || 0);
+      if (!Array.isArray(quest.state.lootDropsUnlocked)) {
+        quest.state.lootDropsUnlocked = [];
+      }
+      quest.state.coinsEarned = totalCoins + quest.state.bonusCoins;
+      quest.state.coinsRedeemed = Math.max(0, Number(quest.state.coinsRedeemed) || 0);
+      if (!Array.isArray(quest.state.redemptionHistory)) {
+        quest.state.redemptionHistory = [];
+      }
+      syncDailyStreak();
+    }
+
+    function renderBananaTip() {
+      var card = document.querySelector("#banana-tip-card");
+      if (!activeHints.length) {
+        card.hidden = true;
+        return;
+      }
+      card.hidden = false;
+      document.querySelector("#banana-tip-label").textContent =
+        "Banana's Tip " + (activeHintIndex + 1) + "/" + activeHints.length;
+      document.querySelector("#banana-tip-text").textContent = activeHints[activeHintIndex];
+      document.querySelector("#banana-next-tip").hidden = activeHints.length <= 1;
+    }
+
+    function maybeUnlockLootDrop(completedModule) {
+      if (completedModule.order !== 3) return false;
+      var lootId = "loot-mod-03";
+      if (!Array.isArray(quest.state.lootDropsUnlocked)) {
+        quest.state.lootDropsUnlocked = [];
+      }
+      if (quest.state.lootDropsUnlocked.indexOf(lootId) !== -1) {
+        return false;
+      }
+      quest.state.lootDropsUnlocked.push(lootId);
+      quest.state.bonusCoins = (Number(quest.state.bonusCoins) || 0) + 50;
+      recalculateTotals();
+      return true;
+    }
+
+    function availableCoins() {
+      if (!quest) return 0;
+      return Math.max(0, (Number(quest.state.coinsEarned) || 0) - (Number(quest.state.coinsRedeemed) || 0));
+    }
+
+    function localDateKey(dateObj) {
+      var y = dateObj.getFullYear();
+      var m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      var d = String(dateObj.getDate()).padStart(2, "0");
+      return y + "-" + m + "-" + d;
+    }
+
+    function todayKey() {
+      return localDateKey(new Date());
+    }
+
+    function yesterdayKey() {
+      var d = new Date();
+      d.setDate(d.getDate() - 1);
+      return localDateKey(d);
+    }
+
+    function syncDailyStreak() {
+      if (!quest || !quest.state) return;
+      var last = quest.state.lastActiveDate || null;
+      var today = todayKey();
+      var yesterday = yesterdayKey();
+      if (last && last !== today && last !== yesterday) {
+        quest.state.dailyStreak = 0;
+      } else {
+        quest.state.dailyStreak = Math.max(0, Number(quest.state.dailyStreak) || 0);
+      }
+    }
+
+    function recordDailyActivity() {
+      var today = todayKey();
+      var yesterday = yesterdayKey();
+      var last = quest.state.lastActiveDate || null;
+      if (last === today) {
+        return false;
+      }
+      if (last === yesterday) {
+        quest.state.dailyStreak = (Number(quest.state.dailyStreak) || 0) + 1;
+      } else {
+        quest.state.dailyStreak = 1;
+      }
+      quest.state.lastActiveDate = today;
+      return true;
+    }
+
+    function openModuleModal(module) {
+      var progress = quest.state.modules[module.id] || {
+        status: "unlocked",
+        coinsEarned: 0,
+        checkpointsCompleted: []
+      };
+      var completed = Array.isArray(progress.checkpointsCompleted)
+        ? progress.checkpointsCompleted
+        : [];
+
+      document.querySelector("#module-title").textContent = "Module " + module.order + ": " + module.title;
+      document.querySelector("#module-meta").textContent =
+        progress.coinsEarned + " / " + module.coinCap + " coins earned";
+
+      activeHints = Array.isArray(module.bananaHints) ? module.bananaHints : [];
+      activeHintIndex = 0;
+      renderBananaTip();
+
+      var list = document.querySelector("#checkpoint-list");
+      list.replaceChildren();
+
+      module.checkpoints.forEach(function (cp) {
+        var label = document.createElement("label");
+        label.className = "checkpoint-item";
+
+        var checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = completed.indexOf(cp.id) !== -1;
+
+        checkbox.addEventListener("change", function () {
+          var idx = completed.indexOf(cp.id);
+          var streakBumped = false;
+          if (checkbox.checked && idx === -1) {
+            completed.push(cp.id);
+            streakBumped = recordDailyActivity();
+          } else if (!checkbox.checked && idx !== -1) {
+            completed.splice(idx, 1);
+          }
+
+          progress.checkpointsCompleted = completed;
+          quest.state.modules[module.id] = progress;
+          recalculateTotals();
+          if (streakBumped) {
+            var s = quest.state.dailyStreak;
+            say("Daily streak: " + s + (s === 1 ? " day!" : " days in a row!"));
+          }
+
+          var allDone = module.checkpoints.every(function (item) {
+            return completed.indexOf(item.id) !== -1;
+          });
+
+          if (allDone) {
+            var mods = sortedModules(quest);
+            var nextMod = mods.find(function (m) {
+              return m.order === module.order + 1;
+            });
+            if (nextMod) {
+              var nextProgress = quest.state.modules[nextMod.id] || {
+                status: "locked",
+                coinsEarned: 0,
+                checkpointsCompleted: []
+              };
+              if (nextProgress.status === "locked") {
+                nextProgress.status = "unlocked";
+                quest.state.modules[nextMod.id] = nextProgress;
+                quest.state.activeModuleId = nextMod.id;
+                say("Module " + module.order + " complete! Module " + nextMod.order + " is now unlocked.");
+              }
+            }
+            if (maybeUnlockLootDrop(module)) {
+              say("Loot Drop unlocked! +50 bonus coins added.");
+              lootDialog.showModal();
+            }
+          }
+
+          document.querySelector("#module-meta").textContent =
+            quest.state.modules[module.id].coinsEarned + " / " + module.coinCap + " coins earned";
+
+          saveQuest();
+          render(quest);
+        });
+
+        var text = document.createElement("span");
+        text.className = "checkpoint-label";
+        text.textContent = cp.label;
+
+        var coins = document.createElement("span");
+        coins.className = "checkpoint-coins";
+        coins.textContent = "+" + cp.coins + " coins";
+
+        label.append(checkbox, text, coins);
+        list.append(label);
+      });
+
+      var linksSection = document.querySelector("#module-links-section");
+      var linksList = document.querySelector("#module-links");
+      linksList.replaceChildren();
+      var links = Array.isArray(module.viewerLinks) ? module.viewerLinks : [];
+
+      if (links.length === 0) {
+        linksSection.hidden = true;
+      } else {
+        linksSection.hidden = false;
+        links.forEach(function (item) {
+          var row = document.createElement("div");
+          var rawUrl = String(item.url || "").trim();
+          var isValid = /^https?:\/\//i.test(rawUrl);
+          row.className = isValid ? "link-item" : "link-item placeholder";
+
+          var title = document.createElement("span");
+          title.className = "link-title";
+          title.textContent = item.title || "Quest Resource";
+
+          if (isValid) {
+            var isYouTube = /youtube\.com|youtu\.be/i.test(rawUrl);
+            var openInNewTab = item.openMode === "newTab" || (item.openMode !== "embed" && !isYouTube);
+            if (openInNewTab) {
+              var linkEl = document.createElement("a");
+              linkEl.href = rawUrl;
+              linkEl.target = "_blank";
+              linkEl.rel = "noopener noreferrer";
+              linkEl.style.textDecoration = "none";
+              var labBtn = document.createElement("button");
+              labBtn.type = "button";
+              labBtn.className = "secondary";
+              labBtn.textContent = "Launch Lab ↗";
+              linkEl.append(labBtn);
+              row.append(title, linkEl);
+            } else {
+              var btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "secondary";
+              btn.textContent = "Open";
+              btn.addEventListener("click", function () {
+                openLinkViewer(item.title || "Quest Resource", rawUrl);
+              });
+              row.append(title, btn);
+            }
+          } else {
+            var badge = document.createElement("span");
+            badge.className = "link-badge";
+            badge.textContent = "Coming soon";
+            row.append(title, badge);
+          }
+
+          linksList.append(row);
+        });
+      }
+
+      moduleDialog.showModal();
+    }
+
+    function toEmbedUrl(rawUrl) {
+      try {
+        var u = new URL(rawUrl);
+        if (u.hostname.indexOf("youtu.be") !== -1) {
+          var id = u.pathname.replace("/", "").trim();
+          if (id) return "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?rel=0";
+        }
+        if (u.hostname.indexOf("youtube.com") !== -1) {
+          var vid = u.searchParams.get("v");
+          if (vid) return "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(vid) + "?rel=0";
+        }
+      } catch (e) {}
+      return rawUrl;
+    }
+
+    function openLinkViewer(title, rawUrl) {
+      document.querySelector("#viewer-title").textContent = title;
+      document.querySelector("#viewer-external").href = rawUrl;
+      viewerFrame.src = toEmbedUrl(rawUrl);
+      viewerDialog.showModal();
+    }
+
+    function render(data) {
+      document.title = data.app.name;
+      document.querySelector("#app-name").textContent = data.app.name;
+      document.querySelector("#tagline").textContent = "Banana is ready. Finish modules in order.";
+      document.querySelector("#coins-earned").textContent = data.state.coinsEarned;
+      document.querySelector("#coins-available").textContent = availableCoins();
+      document.querySelector("#coins-redeemed").textContent = data.state.coinsRedeemed;
+      document.querySelector("#daily-streak").textContent = data.state.dailyStreak;
+      document.querySelector("#gate-status").textContent = gateOpen ? "Open" : "Closed";
+      document.querySelector("#stats").hidden = false;
+
+      var list = document.querySelector("#modules");
+      var modules = sortedModules(data);
+
+      list.replaceChildren();
+      modules.forEach(function (module) {
+        var progress = data.state.modules[module.id] || {
+          status: "locked",
+          coinsEarned: 0,
+          checkpointsCompleted: []
+        };
+        var unlocked = progress.status === "unlocked";
+        var doneCount = Array.isArray(progress.checkpointsCompleted)
+          ? progress.checkpointsCompleted.length
+          : 0;
+        var card = document.createElement("article");
+        card.className = unlocked ? "unlocked" : "locked";
+
+        if (unlocked) {
+          card.tabIndex = 0;
+          card.setAttribute("role", "button");
+          card.addEventListener("click", function () {
+            openModuleModal(module);
+          });
+          card.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              openModuleModal(module);
+            }
+          });
+        }
+
+        var badge = document.createElement("div");
+        badge.className = "badge";
+        badge.textContent = unlocked ? String(module.order) : "Locked";
+
+        var copy = document.createElement("div");
+        var title = document.createElement("h2");
+        title.textContent = "Module " + module.order + ": " + module.title;
+        var detail = document.createElement("p");
+        detail.textContent =
+          doneCount + "/" + module.checkpoints.length + " checkpoints · " +
+          progress.coinsEarned + "/" + module.coinCap + " coins";
+        copy.append(title, detail);
+
+        var status = document.createElement("div");
+        status.className = "status";
+        status.textContent = unlocked ? "Unlocked" : "Locked";
+
+        card.append(badge, copy, status);
+        list.append(card);
+      });
+    }
+
+    function openPinModal() {
+      var setting = !localStorage.getItem(PIN_KEY);
+      document.querySelector("#pin-title").textContent = setting ? "Set Mario's PIN" : "Mario's reward gate";
+      document.querySelector("#pin-help").textContent = setting
+        ? "Choose a 4-digit PIN. Mario enters it before a reward can be redeemed."
+        : "Enter the 4-digit PIN to open Mario's reward gate.";
+      document.querySelector("#pin-submit").textContent = setting ? "Save PIN" : "Unlock";
+      document.querySelector("#confirm-label").hidden = !setting;
+      document.querySelector("#pin-confirm-digits").hidden = !setting;
+      document.querySelector("#pin-error").textContent = "";
+      clearDigits(document.querySelector("#pin-digits"));
+      clearDigits(document.querySelector("#pin-confirm-digits"));
+      pinDialog.showModal();
+      document.querySelector("#pin-digits input").focus();
+    }
+
+    document.querySelector("#pin-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var pin = readDigits(document.querySelector("#pin-digits"));
+      var error = document.querySelector("#pin-error");
+      if (!/^\d{4}$/.test(pin)) {
+        error.textContent = "Enter all 4 digits.";
+        return;
+      }
+
+      var savedPin = localStorage.getItem(PIN_KEY);
+      if (!savedPin) {
+        var confirmPin = readDigits(document.querySelector("#pin-confirm-digits"));
+        if (pin !== confirmPin) {
+          error.textContent = "Those PINs don't match.";
+          return;
+        }
+        localStorage.setItem(PIN_KEY, pin);
+        pinDialog.close();
+        say("PIN saved. Enter it to open Mario's reward gate.");
+        return;
+      }
+
+      if (pin !== savedPin) {
+        error.textContent = "That PIN doesn't match.";
+        clearDigits(document.querySelector("#pin-digits"));
+        document.querySelector("#pin-digits input").focus();
+        return;
+      }
+
+      gateOpen = true;
+      pinDialog.close();
+      render(quest);
+      openRewardModal();
+      say("Mario's reward gate is open.");
+    });
+
+    function renderRewardModal() {
+      var avail = availableCoins();
+      document.querySelector("#reward-available").textContent = avail;
+      document.querySelector("#reward-redeemed").textContent = quest.state.coinsRedeemed;
+
+      document.querySelectorAll("#reward-presets button").forEach(function (btn) {
+        var amt = Number(btn.getAttribute("data-amount"));
+        btn.disabled = amt > avail;
+      });
+
+      var historyBox = document.querySelector("#redeem-history");
+      historyBox.replaceChildren();
+      var history = quest.state.redemptionHistory || [];
+      if (history.length === 0) {
+        var empty = document.createElement("p");
+        empty.textContent = "No redemptions yet.";
+        historyBox.append(empty);
+        return;
+      }
+
+      history.slice(0, 10).forEach(function (entry) {
+        var row = document.createElement("div");
+        row.className = "redeem-history-item";
+        var left = document.createElement("span");
+        left.textContent = (entry.date || "") + " · " + (entry.label || "Reward");
+        var right = document.createElement("strong");
+        right.textContent = "-" + entry.amount + " coins";
+        row.append(left, right);
+        historyBox.append(row);
+      });
+    }
+
+    function openRewardModal() {
+      document.querySelector("#reward-error").textContent = "";
+      document.querySelector("#custom-amount").value = "";
+      document.querySelector("#custom-label").value = "";
+      renderRewardModal();
+      rewardDialog.showModal();
+    }
+
+    function redeemCoins(amount, label) {
+      var err = document.querySelector("#reward-error");
+      if (!Number.isInteger(amount) || amount <= 0) {
+        err.textContent = "Enter a whole number of coins greater than 0.";
+        return;
+      }
+      if (amount > availableCoins()) {
+        err.textContent = "Not enough available coins yet.";
+        return;
+      }
+      err.textContent = "";
+      quest.state.coinsRedeemed += amount;
+      var today = new Date().toISOString().slice(0, 10);
+      quest.state.redemptionHistory.unshift({
+        amount: amount,
+        label: (label || "Reward").trim(),
+        date: today
+      });
+      saveQuest();
+      render(quest);
+      renderRewardModal();
+      say("Redeemed " + amount + " coins for " + (label || "Reward").trim() + ".");
+    }
+
+    document.querySelectorAll("#reward-presets button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        redeemCoins(
+          Number(btn.getAttribute("data-amount")),
+          btn.getAttribute("data-label")
+        );
+      });
+    });
+
+    document.querySelector("#custom-redeem-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var amt = Number(document.querySelector("#custom-amount").value);
+      var lbl = document.querySelector("#custom-label").value.trim() || "Custom reward";
+      redeemCoins(amt, lbl);
+      if (!document.querySelector("#reward-error").textContent) {
+        document.querySelector("#custom-amount").value = "";
+        document.querySelector("#custom-label").value = "";
+      }
+    });
+
+    document.querySelector("#reward-lock").addEventListener("click", function () {
+      rewardDialog.close();
+    });
+
+    rewardDialog.addEventListener("close", function () {
+      gateOpen = false;
+      render(quest);
+      say("Mario's reward gate is locked.");
+    });
+
+    document.querySelector("#pin-cancel").addEventListener("click", function () {
+      pinDialog.close();
+    });
+
+    document.querySelector("#module-close").addEventListener("click", function () {
+      moduleDialog.close();
+    });
+
+    document.querySelector("#banana-next-tip").addEventListener("click", function () {
+      if (!activeHints.length) return;
+      activeHintIndex = (activeHintIndex + 1) % activeHints.length;
+      renderBananaTip();
+    });
+
+    document.querySelector("#loot-claim").addEventListener("click", function () {
+      lootDialog.close();
+    });
+
+    document.querySelector("#viewer-back").addEventListener("click", function () {
+      viewerDialog.close();
+    });
+
+    viewerDialog.addEventListener("close", function () {
+      viewerFrame.src = "about:blank";
+    });
+
+    document.querySelector("#pin-button").addEventListener("click", openPinModal);
+
+    document.querySelector("#export-button").addEventListener("click", function () {
+      if (!quest) {
+        say("Modules are still loading.");
+        return;
+      }
+      var blob = new Blob([JSON.stringify(quest, null, 2)], { type: "application/json" });
+      var url = URL.createObjectURL(blob);
+      var link = document.createElement("a");
+      link.href = url;
+      link.download = "mati-ai-quest-backup.json";
+      link.click();
+      URL.revokeObjectURL(url);
+      say("Backup downloaded with quest state and modules.");
+    });
+
+    document.querySelector("#import-button").addEventListener("click", function () {
+      document.querySelector("#import-file").click();
+    });
+
+    document.querySelector("#import-file").addEventListener("change", function (event) {
+      var file = event.target.files && event.target.files[0];
+      event.target.value = "";
+      if (!file) return;
+
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var parsed = JSON.parse(String(reader.result));
+          if (!isQuest(parsed)) {
+            throw new Error("That file is missing quest state or modules.");
+          }
+          quest = parsed;
+          recalculateTotals();
+          saveQuest();
+          render(quest);
+          say("Backup imported and saved in this browser.");
+        } catch (error) {
+          say(error.message || "Could not import that backup.");
+        }
+      };
+      reader.onerror = function () {
+        say("Could not read that backup file.");
+      };
+      reader.readAsText(file);
+    });
+
+    makeDigitInputs(document.querySelector("#pin-digits"), "PIN");
+    makeDigitInputs(document.querySelector("#pin-confirm-digits"), "Confirm PIN");
+
+    var DEFAULT_QUEST = {
+  "app": {
+    "name": "Mati's - AI Quest",
+    "slug": "mati-ai-quest",
+    "storage": "local-first",
+    "sequentialLock": true,
+    "marioPinRequiredForRedemption": true
+  },
+  "state": {
+    "activeModuleId": "module-01",
+    "coinsEarned": 0,
+    "coinsRedeemed": 0,
+    "dailyStreak": 0,
+    "lastActiveDate": null,
+    "lootDropsUnlocked": [],
+    "modules": {
+      "module-01": {
+        "status": "unlocked",
+        "coinsEarned": 0,
+        "checkpointsCompleted": []
+      },
+      "module-02": {
+        "status": "locked",
+        "coinsEarned": 0,
+        "checkpointsCompleted": []
+      },
+      "module-03": {
+        "status": "locked",
+        "coinsEarned": 0,
+        "checkpointsCompleted": []
+      },
+      "module-04": {
+        "status": "locked",
+        "coinsEarned": 0,
+        "checkpointsCompleted": []
+      }
+    },
+    "bonusCoins": 0
+  },
+  "modules": [
+    {
+      "id": "module-01",
+      "order": 1,
+      "title": "What AI Actually Is (No Magic)",
+      "type": "standard",
+      "coinCap": 100,
+      "checkpoints": [
+        {
+          "id": "read",
+          "label": "Read Intro Card",
+          "coins": 30
+        },
+        {
+          "id": "links",
+          "label": "Explore Curated Links",
+          "coins": 30
+        },
+        {
+          "id": "quiz",
+          "label": "Complete Quiz",
+          "coins": 40
+        }
+      ],
+      "viewerLinks": [
+        {
+          "id": "ai-intro-video",
+          "title": "How AI Works (Kid-Safe Video)",
+          "url": "REPLACE_WITH_CURATED_YOUTUBE_URL",
+          "openMode": "embed"
+        }
+      ],
+      "bananaPrompt": "You are Banana, a cool, older cartoon-style AI guide for Matias (11). Explain pattern-matching vs. thinking in simple, fun terms. Give hints for Module 1 only. Never reveal quiz answers or help skip modules.",
+      "bananaHints": [
+        "Think of AI like a super-fast pattern spotter, not a brain that thinks or has feelings.",
+        "If an AI gives a weird answer, ask yourself: what pattern from its examples might have tricked it?",
+        "Smart check: always double-check facts from AI with a real person or trusted book."
+      ]
+    },
+    {
+      "id": "module-02",
+      "order": 2,
+      "title": "Quick-Draw Lab",
+      "type": "sandbox",
+      "coinCap": 100,
+      "checkpoints": [
+        {
+          "id": "round-1",
+          "label": "Finish Round 1",
+          "coins": 50
+        },
+        {
+          "id": "round-2",
+          "label": "Finish Round 2 (6+ Sketches)",
+          "coins": 50
+        }
+      ],
+      "viewerLinks": [
+        {
+          "id": "quick-draw",
+          "title": "Google Quick, Draw!",
+          "url": "https://quickdraw.withgoogle.com/",
+          "openMode": "newTab"
+        }
+      ],
+      "bananaPrompt": "You are Banana, helping Matias inside Quick, Draw! Suggest simple angle or shape hints if the AI misses his sketch. Keep it upbeat and never draw for him.",
+      "bananaHints": [
+        "Quick, Draw! looks for simple big shapes first\u2014draw the outline cleanly before adding tiny details.",
+        "If the AI guesses wrong, try changing the angle or drawing the most recognisable part first.",
+        "Keep it fast and relaxed\u2014it's testing how well it recognises sketches, not how fancy they look."
+      ]
+    },
+    {
+      "id": "module-03",
+      "order": 3,
+      "title": "Training Data & Bias",
+      "type": "standard",
+      "coinCap": 100,
+      "checkpoints": [
+        {
+          "id": "read",
+          "label": "Read Data Card",
+          "coins": 25
+        },
+        {
+          "id": "activity",
+          "label": "Sorting Activity",
+          "coins": 35
+        },
+        {
+          "id": "quiz",
+          "label": "Complete Quiz",
+          "coins": 40
+        }
+      ],
+      "viewerLinks": [
+        {
+          "id": "dataset-clip",
+          "title": "How Computers Learn From Examples",
+          "url": "REPLACE_WITH_CURATED_YOUTUBE_URL",
+          "openMode": "embed"
+        }
+      ],
+      "bananaPrompt": "You are Banana. Help Matias spot 'tricky' or messy examples that confuse an AI model. Give hints without handing over the quiz answers.",
+      "bananaHints": [
+        "Garbage in, garbage out: if examples are messy or one-sided, the AI learns messy rules.",
+        "Look for 'missing groups' in your sorting activity\u2014what kinds of examples got left out?",
+        "Spot bias by asking: would this rule stay fair for everyone, not just the first example?"
+      ]
+    },
+    {
+      "id": "module-04",
+      "order": 4,
+      "title": "Teachable Machine Studio",
+      "type": "sandbox",
+      "coinCap": 120,
+      "checkpoints": [
+        {
+          "id": "setup",
+          "label": "Set Up 2 Classes",
+          "coins": 40
+        },
+        {
+          "id": "samples",
+          "label": "Record Sample Sets",
+          "coins": 40
+        },
+        {
+          "id": "test",
+          "label": "Test & Tweak Accuracy",
+          "coins": 40
+        }
+      ],
+      "viewerLinks": [
+        {
+          "id": "teachable-machine",
+          "title": "Teachable Machine",
+          "url": "https://teachablemachine.withgoogle.com/train",
+          "openMode": "newTab"
+        }
+      ],
+      "bananaPrompt": "You are Banana. Coach Matias on lighting, backgrounds, and variety when his Teachable Machine model gets confused.",
+      "bananaHints": [
+        "Give each class different angles, distances, and lighting\u2014don't hold the object in one exact spot.",
+        "If Teachable Machine confuses two classes, try recording against a cleaner background.",
+        "Test it with a brand-new example you didn't train on\u2014that's the real accuracy test!"
+      ]
+    }
+  ]
+};
+
+    function mergeQuestWithLatest(saved, latest) {
+      if (!saved) return JSON.parse(JSON.stringify(latest));
+      var merged = JSON.parse(JSON.stringify(latest));
+      var sState = saved.state || {};
+      var sMods = sState.modules || {};
+
+      merged.state.activeModuleId = sState.activeModuleId || merged.state.activeModuleId;
+      merged.state.coinsRedeemed = Math.max(0, Number(sState.coinsRedeemed) || 0);
+      merged.state.bonusCoins = Math.max(0, Number(sState.bonusCoins) || 0);
+      merged.state.dailyStreak = Math.max(0, Number(sState.dailyStreak) || 0);
+      merged.state.lastActiveDate = sState.lastActiveDate || null;
+      merged.state.lootDropsUnlocked = Array.isArray(sState.lootDropsUnlocked) ? sState.lootDropsUnlocked : [];
+      merged.state.redemptionHistory = Array.isArray(sState.redemptionHistory) ? sState.redemptionHistory : [];
+
+      merged.modules.forEach(function (mod) {
+        var prev = sMods[mod.id];
+        if (prev) {
+          merged.state.modules[mod.id] = {
+            status: prev.status === "unlocked" ? "unlocked" : (merged.state.modules[mod.id] ? merged.state.modules[mod.id].status : "locked"),
+            coinsEarned: Number(prev.coinsEarned) || 0,
+            checkpointsCompleted: Array.isArray(prev.checkpointsCompleted) ? prev.checkpointsCompleted : []
+          };
+        }
+      });
+
+      return merged;
+    }
+
+    function bootQuest(latestData) {
+      quest = mergeQuestWithLatest(savedQuest(), latestData);
+      recalculateTotals();
+      saveQuest();
+      render(quest);
+    }
+
+    fetch("modules.json")
+      .then(function (response) {
+        if (!response.ok) throw new Error("Could not load modules.json");
+        return response.json();
+      })
+      .then(bootQuest)
+      .catch(function () {
+        bootQuest(DEFAULT_QUEST);
+      });
+  </script>
+</body>
+</html>
