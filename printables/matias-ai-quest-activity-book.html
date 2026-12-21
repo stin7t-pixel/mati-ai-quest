@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mati's AI Quest — Printable Activity Book</title>
+  <style>
+    @page { size: A4 portrait; margin: 12mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+      color: #162231;
+      background: #e9eff6;
+    }
+    .page {
+      width: 186mm;
+      min-height: 272mm;
+      margin: 12px auto;
+      padding: 12mm;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .page:last-child { page-break-after: auto; }
+    .full-img-page {
+      padding: 6mm;
+      align-items: center;
+      justify-content: center;
+    }
+    .full-img-page img {
+      width: 100%;
+      max-height: 256mm;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #f6c445;
+      color: #1a1404;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: 36px;
+      margin: 12px 0 8px;
+      line-height: 1.08;
+      color: #0d2238;
+    }
+    h2 {
+      font-size: 22px;
+      margin: 0 0 8px;
+      color: #0d2238;
+    }
+    h3 { margin: 12px 0 6px; font-size: 15px; color: #164e63; }
+    p, li { font-size: 13px; line-height: 1.5; }
+    .cover {
+      text-align: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #eff8ff 0%, #fffdf2 100%);
+      border: 3px solid #f6c445;
+    }
+    .cover-thumb {
+      width: 105mm;
+      margin: 14px auto;
+      border-radius: 14px;
+      border: 3px solid #0d2238;
+      box-shadow: 0 10px 24px rgba(13, 34, 56, 0.18);
+    }
+    .box {
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 12px;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+    .sketch-box {
+      border: 2px solid #0d2238;
+      border-radius: 12px;
+      height: 58mm;
+      padding: 8px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #64748b;
+    }
+    .maze {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin: 12px 0;
+    }
+    .cell {
+      aspect-ratio: 1 / 1;
+      border: 2px solid #0d2238;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+      background: #f8fafc;
+    }
+    .cell.start { background: #dcfce7; color: #166534; }
+    .cell.goal { background: #fef08a; color: #854d0e; }
+    .cell.wall { background: #1e293b; color: #e2e8f0; font-size: 11px; }
+    .write-line {
+      border-bottom: 2px dotted #64748b;
+      height: 24px;
+      margin-bottom: 6px;
+    }
+    .coupon {
+      border: 2.5px dashed #0d2238;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      background: #fffbeb;
+    }
+    .coupon strong {
+      display: block;
+      font-size: 20px;
+      color: #b45309;
+      margin: 4px 0;
+    }
+    .cert {
+      border: 6px double #f59e0b;
+      background: linear-gradient(180deg, #fffdf5 0%, #f0f9ff 100%);
+      text-align: center;
+      justify-content: space-between;
+      padding: 20mm 16mm;
+    }
+    .sig-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+    .sig-line {
+      border-top: 2px solid #0d2238;
+      padding-top: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #64748b;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 6px;
+      margin-top: 10px;
+    }
+    .print-bar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 10px 16px;
+      background: #0d131b;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      align-items: center;
+    }
+    .print-bar button {
+      background: #f6c445;
+      color: #1a1404;
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    @media print {
+      body { background: #fff; }
+      .print-bar { display: none; }
+      .page { margin: 0; box-shadow: none; border-radius: 0; width: auto; min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <span>Mati's AI Quest — Ready for A4 Printing (Cmd + P → Save as PDF or Print)</span>
+    <button onclick="window.print()">Print Activity Book</button>
+  </div>
+
+  <!-- Page 1: Cover -->
+  <section class="page cover">
+    <div>
+      <span class="badge">Stint Labs Family Edition · Age 11</span>
+      <h1>MATI'S AI QUEST<br>Activity &amp; Creator Book</h1>
+      <p>Play offline first — then test your ideas inside real AI labs!</p>
+      <img class="cover-thumb" src="00-ladder-board-game-chart.jpg" alt="Mati's AI Quest Ladder Board">
+      <div class="box" style="text-align:left; max-width: 120mm; margin: 16px auto 0;">
+        <h3>How to Use This Book</h3>
+        <ul>
+          <li>Tick off tiles on your <strong>Ladder Board</strong> as you finish videos &amp; labs in the app.</li>
+          <li>Try the <strong>paper puzzles, cut-out cards, and sketch warm-ups</strong> before going online.</li>
+          <li>Keep your <strong>Shield Rules</strong> nearby — your brain is always the Squad Leader!</li>
+          <li>Hand cut-out <strong>Reward Coupons</strong> to Mario once he unlocks the PIN gate.</li>
+        </ul>
+      </div>
+      <p style="margin-top:16px;font-weight:700;">Player: Matias &nbsp;·&nbsp; Squad Guide: Banana, Fishstick, Meowscles &amp; Crew</p>
+    </div>
+  </section>
+
+  <!-- Page 2: Ladder Board -->
+  <section class="page full-img-page">
+    <img src="00-ladder-board-game-chart.jpg" alt="Ladder Board Game Chart">
+  </section>
+
+  <!-- Page 3: 4 AI Squad Poster -->
+  <section class="page full-img-page">
+    <img src="01-meet-the-4-ai-squad.jpg" alt="Meet the 4 AI Squad Poster">
+  </section>
+
+  <!-- Page 4: Safety Shield Poster -->
+  <section class="page full-img-page">
+    <img src="02-keep-your-shield-up-safety.jpg" alt="Keep Your Shield Up Safety Poster">
+  </section>
+
+  <!-- Page 5: Data Detective Cards -->
+  <section class="page full-img-page">
+    <img src="03-data-detective-cards.jpg" alt="Data Detective Cut-Out Cards">
+  </section>
+
+  <!-- Page 6: Unplugged Robot Maze -->
+  <section class="page">
+    <div>
+      <span class="badge">Unplugged Game · Pairs with Module 1, Pack 1</span>
+      <h2>Robot Command Maze (Sequencing!)</h2>
+      <p>Robots only follow instructions in the <strong>exact order</strong> you give them. Write step-by-step code using <strong>UP, DOWN, LEFT, RIGHT</strong> to guide Robo from <strong>START</strong> to the <strong>TROPHY</strong> without hitting a black wall!</p>
+      <div class="maze">
+        <div class="cell goal">🏆<br>GOAL</div>
+        <div class="cell"></div>
+        <div class="cell wall">WALL</div>
+        <div class="cell"></div>
+        <div class="cell">⭐</div>
+
+        <div class="cell wall">WALL</div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell wall">WALL</div>
+
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell wall">WALL</div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+
+        <div class="cell"></div>
+        <div class="cell wall">WALL</div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell wall">WALL</div>
+
+        <div class="cell start">🤖<br>START</div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell wall">WALL</div>
+        <div class="cell"></div>
+      </div>
+      <div class="box">
+        <h3>Write Your Code Here (Bonus points if you grab the ⭐ Star!):</h3>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+      </div>
+    </div>
+    <div class="footer"><span>Mati's AI Quest · Unplugged Coding</span><span>Page 6</span></div>
+  </section>
+
+  <!-- Page 7: Quick, Draw! Offline Warm-Up -->
+  <section class="page">
+    <div>
+      <span class="badge">Drawing Challenge · Pairs with Module 2 (Quick, Draw!)</span>
+      <h2>20-Second Sketch Warm-Up!</h2>
+      <p>Set a 20-second timer for each box. Draw the <strong>simplest big outline</strong> first — then test the same objects inside <strong>Google Quick, Draw!</strong> to see if Vision AI guesses them faster than your family!</p>
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="sketch-box"><strong>1. Bicycle</strong><span>Guessed in ___ sec? ☐ Yes ☐ No</span></div>
+        <div class="sketch-box"><strong>2. Pizza Slice</strong><span>Guessed in ___ sec? ☐ Yes ☐ No</span></div>
+        <div class="sketch-box"><strong>3. Banana</strong><span>Guessed in ___ sec? ☐ Yes ☐ No</span></div>
+        <div class="sketch-box"><strong>4. Rocket Ship</strong><span>Guessed in ___ sec? ☐ Yes ☐ No</span></div>
+        <div class="sketch-box"><strong>5. Crown</strong><span>Guessed in ___ sec? ☐ Yes ☐ No</span></div>
+        <div class="sketch-box"><strong>6. Your Mystery Item!</strong><span>Item: ____________</span></div>
+      </div>
+      <div class="box" style="margin-top:12px;">
+        <h3>Quick Reflection: Which sketch tricked the AI the most — and why?</h3>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+      </div>
+    </div>
+    <div class="footer"><span>Mati's AI Quest · Vision AI Warm-Up</span><span>Page 7</span></div>
+  </section>
+
+  <!-- Page 8: Teachable Machine Blueprint -->
+  <section class="page">
+    <div>
+      <span class="badge">Creator Blueprint · Pairs with Module 4 (Teachable Machine)</span>
+      <h2>Design Your Own 2-Class AI Model</h2>
+      <p>Plan your model on paper first, then open <strong>Teachable Machine</strong> on your computer or iPad to train and test it using real objects (no private faces or public exports!).</p>
+      <div class="grid-2" style="margin-top:10px;">
+        <div class="box">
+          <h3>Class 1 Name:</h3>
+          <div class="write-line"></div>
+          <p style="margin-top:8px;">Draw or describe it:</p>
+          <div style="height:56mm;border:1px solid #cbd5e1;border-radius:8px;background:#fff;"></div>
+          <p style="margin-top:6px;">☐ 20+ samples &nbsp; ☐ Different angles</p>
+        </div>
+        <div class="box">
+          <h3>Class 2 Name:</h3>
+          <div class="write-line"></div>
+          <p style="margin-top:8px;">Draw or describe it:</p>
+          <div style="height:56mm;border:1px solid #cbd5e1;border-radius:8px;background:#fff;"></div>
+          <p style="margin-top:6px;">☐ 20+ samples &nbsp; ☐ Different angles</p>
+        </div>
+      </div>
+      <div class="box">
+        <h3>Real-World Stress Test Scoreboard</h3>
+        <ul>
+          <li>☐ Test 1 — Normal light &amp; distance: AI guessed right? ☐ Yes &nbsp; ☐ No</li>
+          <li>☐ Test 2 — Weird angle / sideways: AI guessed right? ☐ Yes &nbsp; ☐ No</li>
+          <li>☐ Test 3 — Dim light / messy background: AI guessed right? ☐ Yes &nbsp; ☐ No</li>
+        </ul>
+        <p style="margin-top:8px;"><strong>What did I change to make my AI smarter?</strong></p>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+      </div>
+    </div>
+    <div class="footer"><span>Mati's AI Quest · Creator Lab Blueprint</span><span>Page 8</span></div>
+  </section>
+
+  <!-- Page 9: Mario's Printable Reward Coupons -->
+  <section class="page">
+    <div>
+      <span class="badge">Cut-Out Loot · Mario's Reward Gate</span>
+      <h2>Mario's Official Quest Coupons</h2>
+      <p>Cut along the dashed lines! When you have enough coins in the app, hand a coupon to Mario so he can enter his 4-digit PIN and redeem it.</p>
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="coupon">
+          <span>MATI'S AI QUEST</span>
+          <strong>-25 COINS</strong>
+          <p>5 Minutes Bonus Screen Time</p>
+          <small>Date: __________ &nbsp; PIN ✓</small>
+        </div>
+        <div class="coupon">
+          <span>MATI'S AI QUEST</span>
+          <strong>-25 COINS</strong>
+          <p>5 Minutes Bonus Screen Time</p>
+          <small>Date: __________ &nbsp; PIN ✓</small>
+        </div>
+        <div class="coupon">
+          <span>MATI'S AI QUEST</span>
+          <strong>-50 COINS</strong>
+          <p>10 Minutes Gaming Bonus</p>
+          <small>Date: __________ &nbsp; PIN ✓</small>
+        </div>
+        <div class="coupon">
+          <span>MATI'S AI QUEST</span>
+          <strong>-50 COINS</strong>
+          <p>Pick Tonight's Dessert / Snack</p>
+          <small>Date: __________ &nbsp; PIN ✓</small>
+        </div>
+        <div class="coupon">
+          <span>MATI'S AI QUEST</span>
+          <strong>-100 COINS</strong>
+          <p>20 Minutes Gaming / Movie Pick</p>
+          <small>Date: __________ &nbsp; PIN ✓</small>
+        </div>
+        <div class="coupon">
+          <span>MATI'S AI QUEST</span>
+          <strong>WILD LOOT</strong>
+          <p>Mario's Choice: ________________</p>
+          <small>Coins: ______ &nbsp; PIN ✓</small>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>Mati's AI Quest · Reward Coupons</span><span>Page 9</span></div>
+  </section>
+
+  <!-- Page 10: Certificate -->
+  <section class="page cert">
+    <div>
+      <span class="badge">Victory Royale Award</span>
+      <h1 style="margin-top:20px;">CERTIFICATE OF<br>AI CREATOR BOSS</h1>
+      <p style="font-size:16px;margin-top:16px;">This certifies that</p>
+      <p style="font-size:38px;font-weight:900;color:#0d2238;margin:6px 0;border-bottom:3px solid #f59e0b;display:inline-block;padding:0 24px;">MATIAS</p>
+      <p style="font-size:15px;max-width:130mm;margin:18px auto;">completed the <strong>10-Video AI Foundations Academy</strong>, mastered the <strong>4 Shield Safety Rules</strong>, spotted data bias like a detective, and trained his very own <strong>AI Model</strong>!</p>
+      <p style="font-size:14px;font-weight:700;color:#164e63;margin-top:16px;">Final Quest Coins Earned: _________ &nbsp;·&nbsp; Longest Streak: _____ Days</p>
+    </div>
+    <div class="sig-row">
+      <div class="sig-line">Mario (Reward Gatekeeper)</div>
+      <div class="sig-line">Gus (Squad Captain &amp; Stint Labs)</div>
+    </div>
+  </section>
+</body>
+</html>

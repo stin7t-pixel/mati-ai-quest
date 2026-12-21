@@ -548,6 +548,216 @@
       line-height: 1.45;
     }
 
+    #module-dialog {
+      width: min(620px, calc(100% - 24px));
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .activity-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .activity-tab {
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      color: var(--ink);
+      background: #0d131b;
+      box-shadow: inset 0 0 0 1px var(--line-subtle);
+    }
+
+    .activity-tab.active {
+      color: #1a1404;
+      background: var(--yellow);
+      box-shadow: none;
+    }
+
+    .activity-panel {
+      margin-bottom: 16px;
+      padding: 14px;
+      background: #0d131b;
+      border: 1px solid var(--line-subtle);
+      border-radius: 14px;
+    }
+
+    .activity-panel h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .activity-badge {
+      display: inline-block;
+      margin-bottom: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #1a1404;
+      background: var(--open);
+    }
+
+    .activity-points {
+      margin: 0 0 14px;
+      padding-left: 18px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .activity-points li {
+      margin-bottom: 6px;
+    }
+
+    .quiz-q {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .quiz-q:last-of-type {
+      border-bottom: 0;
+      margin-bottom: 10px;
+      padding-bottom: 0;
+    }
+
+    .quiz-prompt {
+      margin: 0 0 8px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 6px;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--ink);
+      background: rgba(30, 42, 56, 0.75);
+      box-shadow: inset 0 0 0 1px var(--line-subtle);
+    }
+
+    .quiz-opt.selected {
+      box-shadow: inset 0 0 0 2px var(--yellow);
+    }
+
+    .quiz-opt.correct {
+      background: rgba(31, 107, 69, 0.55);
+      box-shadow: inset 0 0 0 2px var(--open);
+    }
+
+    .quiz-opt.wrong {
+      background: rgba(120, 38, 38, 0.45);
+      box-shadow: inset 0 0 0 2px var(--danger);
+    }
+
+    .quiz-feedback {
+      margin: 6px 0 0;
+      font-size: 0.84rem;
+      color: var(--open);
+    }
+
+    .quiz-feedback.err {
+      color: var(--danger);
+    }
+
+    .sort-pool {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sort-card {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--ink);
+      background: rgba(30, 42, 56, 0.82);
+      box-shadow: inset 0 0 0 1px var(--line-subtle);
+    }
+
+    .sort-card.selected {
+      box-shadow: inset 0 0 0 2px var(--yellow);
+      background: rgba(246, 196, 69, 0.14);
+    }
+
+    .sort-buckets {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .sort-bucket {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      color: var(--ink);
+      background: rgba(20, 50, 38, 0.55);
+      box-shadow: inset 0 0 0 1px rgba(93, 222, 160, 0.4);
+    }
+
+    .sort-bucket.biased {
+      background: rgba(90, 42, 42, 0.45);
+      box-shadow: inset 0 0 0 1px rgba(255, 139, 139, 0.4);
+    }
+
+    .sort-status {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .sort-status.ok {
+      color: var(--open);
+      font-weight: 700;
+    }
+
+    .sort-status.err {
+      color: var(--danger);
+    }
+
+    .mission-note {
+      width: 100%;
+      min-height: 64px;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 0.88rem;
+      color: var(--ink);
+      background: rgba(30, 42, 56, 0.55);
+      border: 1px solid var(--line-subtle);
+      border-radius: 10px;
+      resize: vertical;
+    }
+
+    .mission-note:focus {
+      outline: 2px solid var(--yellow);
+      border-color: transparent;
+    }
+
+    .mission-note-label {
+      display: block;
+      margin: 10px 0 6px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
     @media (max-width: 640px) {
       main { padding-top: 110px; }
       header { grid-template-columns: 84px 1fr; padding: 14px; }
@@ -616,6 +826,7 @@
       </div>
       <button type="button" class="secondary" id="banana-next-tip">Next Tip</button>
     </div>
+    <div id="module-activity-zone" hidden></div>
     <div class="checkpoints" id="checkpoint-list"></div>
     <div class="links-section" id="module-links-section" hidden>
       <p class="links-heading">Explore &amp; Try It</p>
@@ -897,6 +1108,504 @@
       return true;
     }
 
+    var activeSortSelection = null;
+
+    function completeCheckpointAndRender(module, checkpointId) {
+      var progress = quest.state.modules[module.id] || {
+        status: "unlocked",
+        coinsEarned: 0,
+        checkpointsCompleted: []
+      };
+      var completed = Array.isArray(progress.checkpointsCompleted)
+        ? progress.checkpointsCompleted
+        : [];
+      var streakBumped = false;
+      if (completed.indexOf(checkpointId) === -1) {
+        completed.push(checkpointId);
+        streakBumped = recordDailyActivity();
+      }
+      progress.checkpointsCompleted = completed;
+      quest.state.modules[module.id] = progress;
+      recalculateTotals();
+      if (streakBumped) {
+        var s = quest.state.dailyStreak;
+        say("Daily streak: " + s + (s === 1 ? " day!" : " days in a row!"));
+      }
+
+      var allDone = module.checkpoints.every(function (item) {
+        return completed.indexOf(item.id) !== -1;
+      });
+
+      if (allDone) {
+        var mods = sortedModules(quest);
+        var nextMod = mods.find(function (m) {
+          return m.order === module.order + 1;
+        });
+        if (nextMod) {
+          var nextProgress = quest.state.modules[nextMod.id] || {
+            status: "locked",
+            coinsEarned: 0,
+            checkpointsCompleted: []
+          };
+          if (nextProgress.status === "locked") {
+            nextProgress.status = "unlocked";
+            quest.state.modules[nextMod.id] = nextProgress;
+            quest.state.activeModuleId = nextMod.id;
+            say("Module " + module.order + " complete! Module " + nextMod.order + " is now unlocked.");
+          }
+        }
+        if (maybeUnlockLootDrop(module)) {
+          say("Loot Drop unlocked! +50 bonus coins added.");
+          lootDialog.showModal();
+        }
+      }
+
+      document.querySelector("#module-meta").textContent =
+        quest.state.modules[module.id].coinsEarned + " / " + module.coinCap + " coins earned";
+
+      saveQuest();
+      render(quest);
+      var cpBoxes = document.querySelectorAll('#checkpoint-list input[data-cp-id="' + checkpointId + '"]');
+      cpBoxes.forEach(function (box) { box.checked = true; });
+    }
+
+    function buildCardPanel(module) {
+      var c = module.card;
+      var panel = document.createElement("div");
+      panel.className = "activity-panel";
+      var badge = document.createElement("span");
+      badge.className = "activity-badge";
+      badge.textContent = c.badge || "Card";
+      var title = document.createElement("h3");
+      title.textContent = c.title;
+      var ul = document.createElement("ul");
+      ul.className = "activity-points";
+      (c.points || []).forEach(function (pt) {
+        var li = document.createElement("li");
+        li.textContent = pt;
+        ul.append(li);
+      });
+      var btn = document.createElement("button");
+      btn.type = "button";
+      var progress = quest.state.modules[module.id] || {};
+      var alreadyDone = (progress.checkpointsCompleted || []).indexOf(c.checkpointId) !== -1;
+      panel.append(badge, title, ul);
+      if (c.checkpointId) {
+        btn.textContent = alreadyDone ? "Completed!" : (c.buttonLabel || "Got It!");
+        if (alreadyDone) btn.className = "secondary";
+        btn.addEventListener("click", function () {
+          completeCheckpointAndRender(module, c.checkpointId);
+          btn.textContent = "Completed!";
+          btn.className = "secondary";
+        });
+        panel.append(btn);
+      }
+      return panel;
+    }
+
+    function buildMissionPanel(module) {
+      var m = module.mission;
+      var panel = document.createElement("div");
+      panel.className = "activity-panel";
+      var badge = document.createElement("span");
+      badge.className = "activity-badge";
+      badge.textContent = m.badge || "Mission";
+      var title = document.createElement("h3");
+      title.textContent = m.title;
+      var ul = document.createElement("ul");
+      ul.className = "activity-points";
+      (m.steps || []).forEach(function (st) {
+        var li = document.createElement("li");
+        li.textContent = st;
+        ul.append(li);
+      });
+      panel.append(badge, title, ul);
+
+      if (m.promptLabel) {
+        if (!quest.state.notes || typeof quest.state.notes !== "object") {
+          quest.state.notes = {};
+        }
+        var label = document.createElement("label");
+        label.className = "mission-note-label";
+        label.textContent = m.promptLabel;
+        var area = document.createElement("textarea");
+        area.className = "mission-note";
+        area.placeholder = "Type a quick thought here (saved automatically)...";
+        area.value = quest.state.notes[module.id] || "";
+        area.addEventListener("input", function () {
+          quest.state.notes[module.id] = area.value;
+          saveQuest();
+        });
+        panel.append(label, area);
+      }
+      return panel;
+    }
+
+    function buildQuizPanel(module) {
+      var qData = module.quiz;
+      var panel = document.createElement("div");
+      panel.className = "activity-panel";
+      var badge = document.createElement("span");
+      badge.className = "activity-badge";
+      badge.textContent = "Quiz";
+      var title = document.createElement("h3");
+      title.textContent = qData.title;
+      panel.append(badge, title);
+
+      var selections = {};
+      var feedbackMap = {};
+
+      (qData.questions || []).forEach(function (q, qIdx) {
+        var wrap = document.createElement("div");
+        wrap.className = "quiz-q";
+        var prompt = document.createElement("p");
+        prompt.className = "quiz-prompt";
+        prompt.textContent = (qIdx + 1) + ". " + q.prompt;
+        var opts = document.createElement("div");
+        opts.className = "quiz-options";
+        var fb = document.createElement("p");
+        fb.className = "quiz-feedback";
+        feedbackMap[q.id] = fb;
+
+        var optBtns = [];
+        q.options.forEach(function (optText, oIdx) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "quiz-opt";
+          b.textContent = optText;
+          b.addEventListener("click", function () {
+            selections[q.id] = oIdx;
+            optBtns.forEach(function (el) {
+              el.className = "quiz-opt";
+            });
+            b.className = "quiz-opt selected";
+            fb.textContent = "";
+          });
+          optBtns.push(b);
+          opts.append(b);
+        });
+        wrap.append(prompt, opts, fb);
+        wrap._optBtns = optBtns;
+        wrap._q = q;
+        panel.append(wrap);
+      });
+
+      var checkBtn = document.createElement("button");
+      checkBtn.type = "button";
+      checkBtn.textContent = "Check Answers";
+      var resultLine = document.createElement("p");
+      resultLine.className = "sort-status";
+      resultLine.style.marginTop = "8px";
+
+      checkBtn.addEventListener("click", function () {
+        var qs = qData.questions || [];
+        var correctCount = 0;
+        var qWraps = panel.querySelectorAll(".quiz-q");
+        qs.forEach(function (q, i) {
+          var sel = selections[q.id];
+          var fb = feedbackMap[q.id];
+          var btns = qWraps[i]._optBtns;
+          btns.forEach(function (el) { el.className = "quiz-opt"; });
+          if (sel === undefined) {
+            fb.className = "quiz-feedback err";
+            fb.textContent = "Pick an answer first.";
+            return;
+          }
+          if (sel === q.answer) {
+            correctCount += 1;
+            btns[sel].className = "quiz-opt correct";
+            fb.className = "quiz-feedback";
+            fb.textContent = q.explain;
+          } else {
+            btns[sel].className = "quiz-opt wrong";
+            fb.className = "quiz-feedback err";
+            fb.textContent = "Not quite — try another option!";
+          }
+        });
+        if (correctCount === qs.length) {
+          resultLine.className = "sort-status ok";
+          resultLine.textContent = "Perfect " + correctCount + "/" + qs.length + "! Checkpoint unlocked!";
+          completeCheckpointAndRender(module, qData.checkpointId);
+        } else {
+          resultLine.className = "sort-status err";
+          resultLine.textContent = correctCount + "/" + qs.length + " right so far — fix the red ones and check again.";
+        }
+      });
+
+      panel.append(checkBtn, resultLine);
+      return panel;
+    }
+
+    function buildSortPanel(module) {
+      var sData = module.sortingActivity;
+      var panel = document.createElement("div");
+      panel.className = "activity-panel";
+      var badge = document.createElement("span");
+      badge.className = "activity-badge";
+      badge.textContent = "Sorting Game";
+      var title = document.createElement("h3");
+      title.textContent = sData.title;
+      var desc = document.createElement("p");
+      desc.style.cssText = "margin:0 0 10px;font-size:0.86rem;color:var(--muted);";
+      desc.textContent = sData.instructions;
+
+      var progress = quest.state.modules[module.id] || {};
+      var alreadyDone = (progress.checkpointsCompleted || []).indexOf(sData.checkpointId) !== -1;
+      var remaining = alreadyDone ? [] : (sData.items || []).slice();
+      activeSortSelection = remaining.length ? remaining[0].id : null;
+
+      var pool = document.createElement("div");
+      pool.className = "sort-pool";
+      var buckets = document.createElement("div");
+      buckets.className = "sort-buckets";
+      var goodBtn = document.createElement("button");
+      goodBtn.type = "button";
+      goodBtn.className = "sort-bucket";
+      goodBtn.textContent = "Good Data";
+      var biasBtn = document.createElement("button");
+      biasBtn.type = "button";
+      biasBtn.className = "sort-bucket biased";
+      biasBtn.textContent = "Biased / Messy";
+      buckets.append(goodBtn, biasBtn);
+
+      var status = document.createElement("p");
+      status.className = alreadyDone ? "sort-status ok" : "sort-status";
+      status.textContent = alreadyDone
+        ? "All 6 sorted correctly! Checkpoint complete."
+        : "6 cards left — tap a bucket to sort the highlighted card.";
+
+      function redrawPool() {
+        pool.replaceChildren();
+        remaining.forEach(function (item) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "sort-card" + (item.id === activeSortSelection ? " selected" : "");
+          b.textContent = item.text;
+          b.addEventListener("click", function () {
+            activeSortSelection = item.id;
+            redrawPool();
+          });
+          pool.append(b);
+        });
+        goodBtn.hidden = remaining.length === 0;
+        biasBtn.hidden = remaining.length === 0;
+      }
+
+      function trySort(bucketKey) {
+        if (!activeSortSelection) return;
+        var idx = remaining.findIndex(function (it) { return it.id === activeSortSelection; });
+        if (idx === -1) return;
+        var item = remaining[idx];
+        if (item.bucket === bucketKey) {
+          remaining.splice(idx, 1);
+          activeSortSelection = remaining.length ? remaining[0].id : null;
+          status.className = "sort-status ok";
+          if (remaining.length === 0) {
+            status.textContent = "All sorted! " + item.why + " Checkpoint unlocked!";
+            completeCheckpointAndRender(module, sData.checkpointId);
+          } else {
+            status.textContent = "Nice! " + item.why + " (" + remaining.length + " left)";
+          }
+          redrawPool();
+        } else {
+          status.className = "sort-status err";
+          status.textContent = "Hmm, try the other bucket — think about whether this helps an AI stay fair and accurate.";
+        }
+      }
+
+      goodBtn.addEventListener("click", function () { trySort("good"); });
+      biasBtn.addEventListener("click", function () { trySort("biased"); });
+
+      redrawPool();
+      panel.append(badge, title, desc, pool, buckets, status);
+      return panel;
+    }
+
+    function buildVideoPackPanel(module, pack) {
+      var panel = document.createElement("div");
+      panel.className = "activity-panel";
+      var badge = document.createElement("span");
+      badge.className = "activity-badge";
+      badge.textContent = pack.label + " · +" + pack.coins + " coins";
+      var title = document.createElement("h3");
+      title.textContent = pack.title;
+      panel.append(badge, title);
+
+      var vidHeading = document.createElement("p");
+      vidHeading.className = "links-heading";
+      vidHeading.style.margin = "8px 0 6px";
+      vidHeading.textContent = "Step 1 — Watch these 2 videos";
+      panel.append(vidHeading);
+
+      (pack.videos || []).forEach(function (v) {
+        var row = document.createElement("div");
+        row.className = "link-item";
+        var vTitle = document.createElement("span");
+        vTitle.className = "link-title";
+        vTitle.textContent = v.title;
+        var openBtn = document.createElement("button");
+        openBtn.type = "button";
+        openBtn.className = "secondary";
+        openBtn.textContent = "Watch";
+        openBtn.addEventListener("click", function () {
+          openLinkViewer(v.title, v.url);
+        });
+        row.append(vTitle, openBtn);
+        panel.append(row);
+      });
+
+      var quizHeading = document.createElement("p");
+      quizHeading.className = "links-heading";
+      quizHeading.style.margin = "14px 0 8px";
+      quizHeading.textContent = "Step 2 — Pass the Quiz (3/3) to earn +" + pack.coins + " coins";
+      panel.append(quizHeading);
+
+      var selections = {};
+      var feedbackMap = {};
+      (pack.questions || []).forEach(function (q, qIdx) {
+        var wrap = document.createElement("div");
+        wrap.className = "quiz-q";
+        var prompt = document.createElement("p");
+        prompt.className = "quiz-prompt";
+        prompt.textContent = (qIdx + 1) + ". " + q.prompt;
+        var opts = document.createElement("div");
+        opts.className = "quiz-options";
+        var fb = document.createElement("p");
+        fb.className = "quiz-feedback";
+        feedbackMap[q.id] = fb;
+        var optBtns = [];
+        q.options.forEach(function (optText, oIdx) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "quiz-opt";
+          b.textContent = optText;
+          b.addEventListener("click", function () {
+            selections[q.id] = oIdx;
+            optBtns.forEach(function (el) { el.className = "quiz-opt"; });
+            b.className = "quiz-opt selected";
+            fb.textContent = "";
+          });
+          optBtns.push(b);
+          opts.append(b);
+        });
+        wrap.append(prompt, opts, fb);
+        wrap._optBtns = optBtns;
+        panel.append(wrap);
+      });
+
+      var progress = quest.state.modules[module.id] || {};
+      var alreadyDone = (progress.checkpointsCompleted || []).indexOf(pack.checkpointId) !== -1;
+
+      var checkBtn = document.createElement("button");
+      checkBtn.type = "button";
+      checkBtn.textContent = alreadyDone ? "Completed! (+" + pack.coins + " coins)" : "Check Answers & Claim +" + pack.coins + " Coins";
+      if (alreadyDone) checkBtn.className = "secondary";
+      var resultLine = document.createElement("p");
+      resultLine.className = alreadyDone ? "sort-status ok" : "sort-status";
+      resultLine.style.marginTop = "8px";
+      resultLine.textContent = alreadyDone ? "You already passed this pack!" : "";
+
+      checkBtn.addEventListener("click", function () {
+        var qs = pack.questions || [];
+        var correctCount = 0;
+        var qWraps = panel.querySelectorAll(".quiz-q");
+        qs.forEach(function (q, i) {
+          var sel = selections[q.id];
+          var fb = feedbackMap[q.id];
+          var btns = qWraps[i]._optBtns;
+          btns.forEach(function (el) { el.className = "quiz-opt"; });
+          if (sel === undefined) {
+            fb.className = "quiz-feedback err";
+            fb.textContent = "Pick an answer first.";
+            return;
+          }
+          if (sel === q.answer) {
+            correctCount += 1;
+            btns[sel].className = "quiz-opt correct";
+            fb.className = "quiz-feedback";
+            fb.textContent = q.explain;
+          } else {
+            btns[sel].className = "quiz-opt wrong";
+            fb.className = "quiz-feedback err";
+            fb.textContent = "Not quite — try another option!";
+          }
+        });
+        if (correctCount === qs.length) {
+          resultLine.className = "sort-status ok";
+          resultLine.textContent = "Perfect " + correctCount + "/" + qs.length + "! +" + pack.coins + " coins earned!";
+          checkBtn.textContent = "Completed! (+" + pack.coins + " coins)";
+          checkBtn.className = "secondary";
+          completeCheckpointAndRender(module, pack.checkpointId);
+        } else {
+          resultLine.className = "sort-status err";
+          resultLine.textContent = correctCount + "/" + qs.length + " right so far — fix the red ones and check again.";
+        }
+      });
+
+      panel.append(checkBtn, resultLine);
+      return panel;
+    }
+
+    function renderActivityZone(module) {
+      var zone = document.querySelector("#module-activity-zone");
+      zone.replaceChildren();
+      var sections = [];
+      if (module.card) {
+        sections.push({ key: "card", label: module.card.badge || "Read", build: function () { return buildCardPanel(module); } });
+      }
+      if (Array.isArray(module.videoPacks)) {
+        module.videoPacks.forEach(function (pack) {
+          sections.push({
+            key: pack.id,
+            label: pack.label,
+            build: function () { return buildVideoPackPanel(module, pack); }
+          });
+        });
+      }
+      if (module.mission) {
+        sections.push({ key: "mission", label: module.mission.badge || "Mission", build: function () { return buildMissionPanel(module); } });
+      }
+      if (module.sortingActivity) {
+        sections.push({ key: "sort", label: "Sorting Game", build: function () { return buildSortPanel(module); } });
+      }
+      if (module.quiz) {
+        sections.push({ key: "quiz", label: "Quiz", build: function () { return buildQuizPanel(module); } });
+      }
+      if (!sections.length) {
+        zone.hidden = true;
+        return;
+      }
+      zone.hidden = false;
+      var activeKey = sections[0].key;
+      var tabs = document.createElement("div");
+      tabs.className = "activity-tabs";
+      var body = document.createElement("div");
+
+      function showTab(key) {
+        activeKey = key;
+        tabs.querySelectorAll("button").forEach(function (btn) {
+          btn.className = "activity-tab" + (btn.getAttribute("data-key") === key ? " active" : "");
+        });
+        var sec = sections.find(function (s) { return s.key === key; });
+        body.replaceChildren(sec.build());
+      }
+
+      if (sections.length > 1) {
+        sections.forEach(function (s) {
+          var t = document.createElement("button");
+          t.type = "button";
+          t.className = "activity-tab";
+          t.setAttribute("data-key", s.key);
+          t.textContent = s.label;
+          t.addEventListener("click", function () { showTab(s.key); });
+          tabs.append(t);
+        });
+        zone.append(tabs);
+      }
+      zone.append(body);
+      showTab(activeKey);
+    }
+
     function openModuleModal(module) {
       var progress = quest.state.modules[module.id] || {
         status: "unlocked",
@@ -914,6 +1623,7 @@
       activeHints = Array.isArray(module.bananaHints) ? module.bananaHints : [];
       activeHintIndex = 0;
       renderBananaTip();
+      renderActivityZone(module);
 
       var list = document.querySelector("#checkpoint-list");
       list.replaceChildren();
@@ -924,6 +1634,7 @@
 
         var checkbox = document.createElement("input");
         checkbox.type = "checkbox";
+        checkbox.setAttribute("data-cp-id", cp.id);
         checkbox.checked = completed.indexOf(cp.id) !== -1;
 
         checkbox.addEventListener("change", function () {
@@ -996,7 +1707,7 @@
       linksList.replaceChildren();
       var links = Array.isArray(module.viewerLinks) ? module.viewerLinks : [];
 
-      if (links.length === 0) {
+      if (links.length === 0 || Array.isArray(module.videoPacks)) {
         linksSection.hidden = true;
       } else {
         linksSection.hidden = false;
@@ -1401,31 +2112,95 @@
     {
       "id": "module-01",
       "order": 1,
-      "title": "What AI Actually Is (No Magic)",
+      "title": "AI Foundations (10 Videos + 5 Quizzes)",
       "type": "standard",
       "coinCap": 100,
       "checkpoints": [
         {
-          "id": "read",
-          "label": "Read Intro Card",
-          "coins": 30
+          "id": "pack-1",
+          "label": "Pack 1 Quiz (Videos 1\u20132: AI & Robot Commands)",
+          "coins": 20
         },
         {
-          "id": "links",
-          "label": "Explore Curated Links",
-          "coins": 30
+          "id": "pack-2",
+          "label": "Pack 2 Quiz (Videos 3\u20134: Internet & How AI Works)",
+          "coins": 20
         },
         {
-          "id": "quiz",
-          "label": "Complete Quiz",
-          "coins": 40
+          "id": "pack-3",
+          "label": "Pack 3 Quiz (Videos 5\u20136: Coding & Machine Learning)",
+          "coins": 20
+        },
+        {
+          "id": "pack-4",
+          "label": "Pack 4 Quiz (Videos 7\u20138: Neural Nets & Bias)",
+          "coins": 20
+        },
+        {
+          "id": "pack-5",
+          "label": "Pack 5 Quiz (Videos 9\u201310: Ethics & Robotics)",
+          "coins": 20
         }
       ],
       "viewerLinks": [
         {
-          "id": "ai-intro-video",
-          "title": "How AI Works (Kid-Safe Video)",
-          "url": "REPLACE_WITH_CURATED_YOUTUBE_URL",
+          "id": "v1",
+          "title": "1. What Is AI? (Tech For Kiddies)",
+          "url": "https://www.youtube.com/watch?v=PrPCyHIsz2M",
+          "openMode": "embed"
+        },
+        {
+          "id": "v2",
+          "title": "2. Tell the Robot What to Do (Tech For Kiddies)",
+          "url": "https://www.youtube.com/watch?v=0ScYWHlmfSo",
+          "openMode": "embed"
+        },
+        {
+          "id": "v3",
+          "title": "3. How Does The Internet Work? (Tech For Kiddies)",
+          "url": "https://www.youtube.com/watch?v=onM8NWr3WE8",
+          "openMode": "embed"
+        },
+        {
+          "id": "v4",
+          "title": "4. How AI Works (Code.org)",
+          "url": "https://www.youtube.com/watch?v=Ok-xpKjKp2g",
+          "openMode": "embed"
+        },
+        {
+          "id": "v5",
+          "title": "5. Coding for Kids Explained (CodeMonkey)",
+          "url": "https://www.youtube.com/watch?v=g1J4181W8ss",
+          "openMode": "embed"
+        },
+        {
+          "id": "v6",
+          "title": "6. What is Machine Learning? (Code.org)",
+          "url": "https://www.youtube.com/watch?v=OeU5m6vRyCk",
+          "openMode": "embed"
+        },
+        {
+          "id": "v7",
+          "title": "7. How Neural Networks Work (Code.org)",
+          "url": "https://www.youtube.com/watch?v=JrXazCEACVo",
+          "openMode": "embed"
+        },
+        {
+          "id": "v8",
+          "title": "8. Training Data & Bias (Code.org)",
+          "url": "https://www.youtube.com/watch?v=x2mRoFNm22g",
+          "openMode": "embed"
+        },
+        {
+          "id": "v9",
+          "title": "9. Ethics & AI: Privacy (Code.org)",
+          "url": "https://www.youtube.com/watch?v=zNxw5gJtHLc",
+          "openMode": "embed"
+        },
+        {
+          "id": "v10",
+          "title": "10. Careers: Robotics (Learn Bright)",
+          "url": "https://www.youtube.com/watch?v=0dwkGhRPQW4",
           "openMode": "embed"
         }
       ],
@@ -1434,6 +2209,279 @@
         "Think of AI like a super-fast pattern spotter, not a brain that thinks or has feelings.",
         "If an AI gives a weird answer, ask yourself: what pattern from its examples might have tricked it?",
         "Smart check: always double-check facts from AI with a real person or trusted book."
+      ],
+      "card": {
+        "checkpointId": null,
+        "badge": "Start Here",
+        "title": "Your 10-Video AI Mission",
+        "points": [
+          "Watch all 10 short videos in 5 pairs (Pack 1 to Pack 5).",
+          "After every 2 videos, pass the quick 3-question quiz to earn +20 coins (100 coins total).",
+          "Finish all 5 packs to unlock Module 2 (Quick-Draw Lab) and start building with what you learned!"
+        ],
+        "buttonLabel": "Ready!"
+      },
+      "videoPacks": [
+        {
+          "id": "pack-1",
+          "checkpointId": "pack-1",
+          "label": "Pack 1",
+          "title": "Pack 1: Meet AI & Robot Commands",
+          "coins": 20,
+          "videos": [
+            {
+              "title": "1. What Is AI? (Tech For Kiddies \u00b7 3:20)",
+              "url": "https://www.youtube.com/watch?v=PrPCyHIsz2M"
+            },
+            {
+              "title": "2. Tell the Robot What to Do (Tech For Kiddies \u00b7 1:59)",
+              "url": "https://www.youtube.com/watch?v=0ScYWHlmfSo"
+            }
+          ],
+          "questions": [
+            {
+              "id": "p1-q1",
+              "prompt": "How does AI usually learn to recognise something new?",
+              "options": [
+                "By finding patterns in lots of examples.",
+                "By sleeping overnight and dreaming about it.",
+                "By guessing randomly with no examples."
+              ],
+              "answer": 0,
+              "explain": "Spot on! AI learns patterns from examples."
+            },
+            {
+              "id": "p1-q2",
+              "prompt": "When you give a robot instructions, why does order (sequencing) matter?",
+              "options": [
+                "Robots only listen on Tuesdays.",
+                "Robots follow steps in the exact order you give them.",
+                "Order doesn't matter at all for computers."
+              ],
+              "answer": 1,
+              "explain": "Exactly! Wrong order makes a robot do the wrong thing."
+            },
+            {
+              "id": "p1-q3",
+              "prompt": "If an AI makes a mistake, what should you do?",
+              "options": [
+                "Trust it anyway because it's a computer.",
+                "Double-check with a trusted person or real source.",
+                "Delete the internet."
+              ],
+              "answer": 1,
+              "explain": "Nice! Human thinking and fact-checking always matter."
+            }
+          ]
+        },
+        {
+          "id": "pack-2",
+          "checkpointId": "pack-2",
+          "label": "Pack 2",
+          "title": "Pack 2: The Internet & How AI Works",
+          "coins": 20,
+          "videos": [
+            {
+              "title": "3. How Does The Internet Work? (Tech For Kiddies \u00b7 6:06)",
+              "url": "https://www.youtube.com/watch?v=onM8NWr3WE8"
+            },
+            {
+              "title": "4. How AI Works (Code.org \u00b7 1:30)",
+              "url": "https://www.youtube.com/watch?v=Ok-xpKjKp2g"
+            }
+          ],
+          "questions": [
+            {
+              "id": "p2-q1",
+              "prompt": "How does data travel across the internet when you click a video?",
+              "options": [
+                "It gets chopped into tiny packets that travel to your device.",
+                "A tiny bird flies it straight to your iPad.",
+                "It travels in one giant solid block."
+              ],
+              "answer": 0,
+              "explain": "Yes! Tiny packets travel across routers and reassemble on your screen."
+            },
+            {
+              "id": "p2-q2",
+              "prompt": "What do routers and servers help do?",
+              "options": [
+                "Only turn up screen brightness.",
+                "Direct traffic and store/send the websites and videos you ask for.",
+                "Print paper copies of every webpage."
+              ],
+              "answer": 1,
+              "explain": "Nailed it \u2014 servers store stuff, routers help it find the right IP address."
+            },
+            {
+              "id": "p2-q3",
+              "prompt": "What's the big idea behind how modern AI works?",
+              "options": [
+                "Magic spells hidden in the keyboard.",
+                "Spotting patterns in data to make predictions.",
+                "Copying one single human brain."
+              ],
+              "answer": 1,
+              "explain": "No magic \u2014 just fast pattern recognition and predictions."
+            }
+          ]
+        },
+        {
+          "id": "pack-3",
+          "checkpointId": "pack-3",
+          "label": "Pack 3",
+          "title": "Pack 3: Coding & Machine Learning",
+          "coins": 20,
+          "videos": [
+            {
+              "title": "5. Coding for Kids Explained (CodeMonkey \u00b7 3:31)",
+              "url": "https://www.youtube.com/watch?v=g1J4181W8ss"
+            },
+            {
+              "title": "6. What is Machine Learning? (Code.org \u00b7 2:56)",
+              "url": "https://www.youtube.com/watch?v=OeU5m6vRyCk"
+            }
+          ],
+          "questions": [
+            {
+              "id": "p3-q1",
+              "prompt": "What is coding?",
+              "options": [
+                "Writing clear instructions in a language computers understand.",
+                "Pressing random keys as fast as possible.",
+                "Unplugging the computer to restart it."
+              ],
+              "answer": 0,
+              "explain": "Right! Code tells computers exactly what to do."
+            },
+            {
+              "id": "p3-q2",
+              "prompt": "How is machine learning different from normal coding?",
+              "options": [
+                "In machine learning, the computer learns patterns from data instead of only fixed hand-written rules.",
+                "Machine learning only works on Saturdays.",
+                "Normal coding uses electricity, machine learning doesn't."
+              ],
+              "answer": 0,
+              "explain": "Awesome \u2014 you feed examples, and the model learns its own patterns!"
+            },
+            {
+              "id": "p3-q3",
+              "prompt": "Where do you probably run into machine learning every day?",
+              "options": [
+                "In video recommendations, voice assistants, and smart filters.",
+                "Inside a wooden pencil.",
+                "Only on spaceships."
+              ],
+              "answer": 0,
+              "explain": "Spot on \u2014 ML is already behind apps you use every week."
+            }
+          ]
+        },
+        {
+          "id": "pack-4",
+          "checkpointId": "pack-4",
+          "label": "Pack 4",
+          "title": "Pack 4: Neural Networks & Training Data Bias",
+          "coins": 20,
+          "videos": [
+            {
+              "title": "7. How Neural Networks Work (Code.org \u00b7 5:04)",
+              "url": "https://www.youtube.com/watch?v=JrXazCEACVo"
+            },
+            {
+              "title": "8. Training Data & Bias (Code.org \u00b7 2:40)",
+              "url": "https://www.youtube.com/watch?v=x2mRoFNm22g"
+            }
+          ],
+          "questions": [
+            {
+              "id": "p4-q1",
+              "prompt": "How does a neural network decide what an image is?",
+              "options": [
+                "Layers of simple maths nodes look for edges, shapes, and patterns together.",
+                "It asks a random person on the phone.",
+                "It only checks the very first pixel."
+              ],
+              "answer": 0,
+              "explain": "Boom! Layers build up from simple lines to full objects."
+            },
+            {
+              "id": "p4-q2",
+              "prompt": "What happens if an AI's training data is biased or missing groups?",
+              "options": [
+                "Its guesses become unfair or less accurate for the missing groups.",
+                "The computer screen gets bigger.",
+                "Nothing changes at all."
+              ],
+              "answer": 0,
+              "explain": "Exactly \u2014 biased data leads to biased predictions."
+            },
+            {
+              "id": "p4-q3",
+              "prompt": "What's the best way to fix a biased dataset?",
+              "options": [
+                "Add a wider, fairer mix of accurate examples.",
+                "Remove half the examples at random.",
+                "Hide the problem and hope nobody notices."
+              ],
+              "answer": 0,
+              "explain": "Nice! Diverse, clean examples make AI fairer for everyone."
+            }
+          ]
+        },
+        {
+          "id": "pack-5",
+          "checkpointId": "pack-5",
+          "label": "Pack 5",
+          "title": "Pack 5: AI Ethics, Privacy & Robotics Careers",
+          "coins": 20,
+          "videos": [
+            {
+              "title": "9. Ethics & AI: Privacy & Future of Work (Code.org \u00b7 3:27)",
+              "url": "https://www.youtube.com/watch?v=zNxw5gJtHLc"
+            },
+            {
+              "title": "10. Careers for Kids: Robotics (Learn Bright \u00b7 4:12)",
+              "url": "https://www.youtube.com/watch?v=0dwkGhRPQW4"
+            }
+          ],
+          "questions": [
+            {
+              "id": "p5-q1",
+              "prompt": "What's a smart privacy rule when using AI apps?",
+              "options": [
+                "Never share private info like your full address, passwords, or secret codes.",
+                "Post your password so the AI remembers you.",
+                "Share everything because AI deletes it automatically."
+              ],
+              "answer": 0,
+              "explain": "Smart move! Keep personal details private online."
+            },
+            {
+              "id": "p5-q2",
+              "prompt": "What do robotics engineers and technicians use to build real-world robots?",
+              "options": [
+                "Only cardboard and tape.",
+                "Tools like software, circuits, sensors, and sometimes 3D printers.",
+                "Just a calculator."
+              ],
+              "answer": 1,
+              "explain": "Right! Hardware, electronics, and code all work together."
+            },
+            {
+              "id": "p5-q3",
+              "prompt": "How can AI and robots help people in the future?",
+              "options": [
+                "By helping with tough or repetitive jobs so humans can focus on creative work.",
+                "By turning off all schools forever.",
+                "By replacing every friend and family member."
+              ],
+              "answer": 0,
+              "explain": "You've crushed all 5 packs! Module 2 is ready when you are."
+            }
+          ]
+        }
       ]
     },
     {
@@ -1467,7 +2515,17 @@
         "Quick, Draw! looks for simple big shapes first\u2014draw the outline cleanly before adding tiny details.",
         "If the AI guesses wrong, try changing the angle or drawing the most recognisable part first.",
         "Keep it fast and relaxed\u2014it's testing how well it recognises sketches, not how fancy they look."
-      ]
+      ],
+      "mission": {
+        "badge": "Lab Mission",
+        "title": "Beat the Sketch-Guesser!",
+        "steps": [
+          "Tap Launch Lab \u2197 below to open Google Quick, Draw! in a new tab.",
+          "Play 2 full rounds (6 sketches per round) and see what guesses the AI shouts out.",
+          "Try drawing the big outline first \u2014 notice which simple shapes make it guess faster."
+        ],
+        "promptLabel": "Quick Note (optional): Which sketch tricked the AI the most \u2014 and why?"
+      }
     },
     {
       "id": "module-03",
@@ -1496,7 +2554,7 @@
         {
           "id": "dataset-clip",
           "title": "How Computers Learn From Examples",
-          "url": "REPLACE_WITH_CURATED_YOUTUBE_URL",
+          "url": "https://www.youtube.com/watch?v=x2mRoFNm22g",
           "openMode": "embed"
         }
       ],
@@ -1505,7 +2563,100 @@
         "Garbage in, garbage out: if examples are messy or one-sided, the AI learns messy rules.",
         "Look for 'missing groups' in your sorting activity\u2014what kinds of examples got left out?",
         "Spot bias by asking: would this rule stay fair for everyone, not just the first example?"
-      ]
+      ],
+      "card": {
+        "checkpointId": "read",
+        "badge": "Data Card",
+        "title": "Garbage In, Garbage Out",
+        "points": [
+          "Training data is the stack of examples we show an AI so it can learn. Better examples usually mean smarter guesses.",
+          "If examples are messy, wrongly labelled, or only show one type of thing, the AI learns unfair or broken rules \u2014 that's called bias.",
+          "Smart builders ask: 'Who or what is missing from this pile of examples?'"
+        ],
+        "buttonLabel": "Got It! (+25 coins)"
+      },
+      "sortingActivity": {
+        "checkpointId": "activity",
+        "title": "Sort the Training Data",
+        "instructions": "Tap a card, then tap Good Data or Biased / Messy to sort all 6 examples.",
+        "items": [
+          {
+            "id": "s1",
+            "text": "Dog photos from 10 different breeds, sizes, and backgrounds",
+            "bucket": "good",
+            "why": "Lots of variety helps the AI recognise all kinds of dogs."
+          },
+          {
+            "id": "s2",
+            "text": "Only photos of golden retrievers taken inside one house",
+            "bucket": "biased",
+            "why": "Too narrow \u2014 it might miss pugs, huskies, or dogs outside!"
+          },
+          {
+            "id": "s3",
+            "text": "Sketches drawn by kids and adults from around the world",
+            "bucket": "good",
+            "why": "Different drawing styles make the model fairer for everyone."
+          },
+          {
+            "id": "s4",
+            "text": "A blurry photo of a sandwich labelled 'cat'",
+            "bucket": "biased",
+            "why": "Wrong labels confuse the AI and pollute its rules."
+          },
+          {
+            "id": "s5",
+            "text": "Voice clips from people with lots of different accents",
+            "bucket": "good",
+            "why": "More accents means the AI understands more people equally."
+          },
+          {
+            "id": "s6",
+            "text": "Testing a new game rule with only your one best friend",
+            "bucket": "biased",
+            "why": "One person isn't enough to spot unfair edge cases."
+          }
+        ]
+      },
+      "quiz": {
+        "checkpointId": "quiz",
+        "title": "Module 3 Quick Quiz",
+        "questions": [
+          {
+            "id": "m3-q1",
+            "prompt": "If you train an AI using ONLY red apples, what happens when it sees a green apple?",
+            "options": [
+              "It might get confused and say it's not an apple.",
+              "It instantly knows every fruit on Earth.",
+              "It changes the apple's colour to red."
+            ],
+            "answer": 0,
+            "explain": "Exactly! If green apples weren't in its training data, it won't expect them."
+          },
+          {
+            "id": "m3-q2",
+            "prompt": "What does 'bias' mean in AI?",
+            "options": [
+              "The computer screen needs cleaning.",
+              "One-sided or incomplete data leads to unfair results for some groups.",
+              "The Wi-Fi is running slowly."
+            ],
+            "answer": 1,
+            "explain": "You've got it \u2014 biased examples create biased predictions."
+          },
+          {
+            "id": "m3-q3",
+            "prompt": "Which change makes a training dataset fairer and more accurate?",
+            "options": [
+              "Adding a wider mix of clear, correctly labelled examples.",
+              "Deleting half the examples randomly.",
+              "Turning the screen brightness up."
+            ],
+            "answer": 0,
+            "explain": "Boom \u2014 diverse, accurate examples beat messy shortcuts every time."
+          }
+        ]
+      }
     },
     {
       "id": "module-04",
@@ -1543,7 +2694,17 @@
         "Give each class different angles, distances, and lighting\u2014don't hold the object in one exact spot.",
         "If Teachable Machine confuses two classes, try recording against a cleaner background.",
         "Test it with a brand-new example you didn't train on\u2014that's the real accuracy test!"
-      ]
+      ],
+      "mission": {
+        "badge": "Creator Challenge",
+        "title": "Build Your Own 2-Class AI",
+        "steps": [
+          "Pick 1 fun pair to train: Thumbs Up vs Peace Sign, Water Bottle vs Mug, or Smile vs Surprised Face.",
+          "Open Teachable Machine, pick Image Project (Standard image model), and record 20+ samples per class from different angles.",
+          "Test it with a brand-new pose or distance \u2014 if it gets confused, try a cleaner background or more varied samples."
+        ],
+        "promptLabel": "Creator Log (optional): What two classes did you train, and did your model pass the test?"
+      }
     }
   ]
 };
@@ -1561,6 +2722,7 @@
       merged.state.lastActiveDate = sState.lastActiveDate || null;
       merged.state.lootDropsUnlocked = Array.isArray(sState.lootDropsUnlocked) ? sState.lootDropsUnlocked : [];
       merged.state.redemptionHistory = Array.isArray(sState.redemptionHistory) ? sState.redemptionHistory : [];
+      merged.state.notes = (sState.notes && typeof sState.notes === "object") ? sState.notes : {};
 
       merged.modules.forEach(function (mod) {
         var prev = sMods[mod.id];

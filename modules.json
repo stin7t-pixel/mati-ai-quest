@@ -41,31 +41,95 @@
     {
       "id": "module-01",
       "order": 1,
-      "title": "What AI Actually Is (No Magic)",
+      "title": "AI Foundations (10 Videos + 5 Quizzes)",
       "type": "standard",
       "coinCap": 100,
       "checkpoints": [
         {
-          "id": "read",
-          "label": "Read Intro Card",
-          "coins": 30
+          "id": "pack-1",
+          "label": "Pack 1 Quiz (Videos 1\u20132: AI & Robot Commands)",
+          "coins": 20
         },
         {
-          "id": "links",
-          "label": "Explore Curated Links",
-          "coins": 30
+          "id": "pack-2",
+          "label": "Pack 2 Quiz (Videos 3\u20134: Internet & How AI Works)",
+          "coins": 20
         },
         {
-          "id": "quiz",
-          "label": "Complete Quiz",
-          "coins": 40
+          "id": "pack-3",
+          "label": "Pack 3 Quiz (Videos 5\u20136: Coding & Machine Learning)",
+          "coins": 20
+        },
+        {
+          "id": "pack-4",
+          "label": "Pack 4 Quiz (Videos 7\u20138: Neural Nets & Bias)",
+          "coins": 20
+        },
+        {
+          "id": "pack-5",
+          "label": "Pack 5 Quiz (Videos 9\u201310: Ethics & Robotics)",
+          "coins": 20
         }
       ],
       "viewerLinks": [
         {
-          "id": "ai-intro-video",
-          "title": "How AI Works (Kid-Safe Video)",
-          "url": "REPLACE_WITH_CURATED_YOUTUBE_URL",
+          "id": "v1",
+          "title": "1. What Is AI? (Tech For Kiddies)",
+          "url": "https://www.youtube.com/watch?v=PrPCyHIsz2M",
+          "openMode": "embed"
+        },
+        {
+          "id": "v2",
+          "title": "2. Tell the Robot What to Do (Tech For Kiddies)",
+          "url": "https://www.youtube.com/watch?v=0ScYWHlmfSo",
+          "openMode": "embed"
+        },
+        {
+          "id": "v3",
+          "title": "3. How Does The Internet Work? (Tech For Kiddies)",
+          "url": "https://www.youtube.com/watch?v=onM8NWr3WE8",
+          "openMode": "embed"
+        },
+        {
+          "id": "v4",
+          "title": "4. How AI Works (Code.org)",
+          "url": "https://www.youtube.com/watch?v=Ok-xpKjKp2g",
+          "openMode": "embed"
+        },
+        {
+          "id": "v5",
+          "title": "5. Coding for Kids Explained (CodeMonkey)",
+          "url": "https://www.youtube.com/watch?v=g1J4181W8ss",
+          "openMode": "embed"
+        },
+        {
+          "id": "v6",
+          "title": "6. What is Machine Learning? (Code.org)",
+          "url": "https://www.youtube.com/watch?v=OeU5m6vRyCk",
+          "openMode": "embed"
+        },
+        {
+          "id": "v7",
+          "title": "7. How Neural Networks Work (Code.org)",
+          "url": "https://www.youtube.com/watch?v=JrXazCEACVo",
+          "openMode": "embed"
+        },
+        {
+          "id": "v8",
+          "title": "8. Training Data & Bias (Code.org)",
+          "url": "https://www.youtube.com/watch?v=x2mRoFNm22g",
+          "openMode": "embed"
+        },
+        {
+          "id": "v9",
+          "title": "9. Ethics & AI: Privacy (Code.org)",
+          "url": "https://www.youtube.com/watch?v=zNxw5gJtHLc",
+          "openMode": "embed"
+        },
+        {
+          "id": "v10",
+          "title": "10. Careers: Robotics (Learn Bright)",
+          "url": "https://www.youtube.com/watch?v=0dwkGhRPQW4",
           "openMode": "embed"
         }
       ],
@@ -74,6 +138,279 @@
         "Think of AI like a super-fast pattern spotter, not a brain that thinks or has feelings.",
         "If an AI gives a weird answer, ask yourself: what pattern from its examples might have tricked it?",
         "Smart check: always double-check facts from AI with a real person or trusted book."
+      ],
+      "card": {
+        "checkpointId": null,
+        "badge": "Start Here",
+        "title": "Your 10-Video AI Mission",
+        "points": [
+          "Watch all 10 short videos in 5 pairs (Pack 1 to Pack 5).",
+          "After every 2 videos, pass the quick 3-question quiz to earn +20 coins (100 coins total).",
+          "Finish all 5 packs to unlock Module 2 (Quick-Draw Lab) and start building with what you learned!"
+        ],
+        "buttonLabel": "Ready!"
+      },
+      "videoPacks": [
+        {
+          "id": "pack-1",
+          "checkpointId": "pack-1",
+          "label": "Pack 1",
+          "title": "Pack 1: Meet AI & Robot Commands",
+          "coins": 20,
+          "videos": [
+            {
+              "title": "1. What Is AI? (Tech For Kiddies \u00b7 3:20)",
+              "url": "https://www.youtube.com/watch?v=PrPCyHIsz2M"
+            },
+            {
+              "title": "2. Tell the Robot What to Do (Tech For Kiddies \u00b7 1:59)",
+              "url": "https://www.youtube.com/watch?v=0ScYWHlmfSo"
+            }
+          ],
+          "questions": [
+            {
+              "id": "p1-q1",
+              "prompt": "How does AI usually learn to recognise something new?",
+              "options": [
+                "By finding patterns in lots of examples.",
+                "By sleeping overnight and dreaming about it.",
+                "By guessing randomly with no examples."
+              ],
+              "answer": 0,
+              "explain": "Spot on! AI learns patterns from examples."
+            },
+            {
+              "id": "p1-q2",
+              "prompt": "When you give a robot instructions, why does order (sequencing) matter?",
+              "options": [
+                "Robots only listen on Tuesdays.",
+                "Robots follow steps in the exact order you give them.",
+                "Order doesn't matter at all for computers."
+              ],
+              "answer": 1,
+              "explain": "Exactly! Wrong order makes a robot do the wrong thing."
+            },
+            {
+              "id": "p1-q3",
+              "prompt": "If an AI makes a mistake, what should you do?",
+              "options": [
+                "Trust it anyway because it's a computer.",
+                "Double-check with a trusted person or real source.",
+                "Delete the internet."
+              ],
+              "answer": 1,
+              "explain": "Nice! Human thinking and fact-checking always matter."
+            }
+          ]
+        },
+        {
+          "id": "pack-2",
+          "checkpointId": "pack-2",
+          "label": "Pack 2",
+          "title": "Pack 2: The Internet & How AI Works",
+          "coins": 20,
+          "videos": [
+            {
+              "title": "3. How Does The Internet Work? (Tech For Kiddies \u00b7 6:06)",
+              "url": "https://www.youtube.com/watch?v=onM8NWr3WE8"
+            },
+            {
+              "title": "4. How AI Works (Code.org \u00b7 1:30)",
+              "url": "https://www.youtube.com/watch?v=Ok-xpKjKp2g"
+            }
+          ],
+          "questions": [
+            {
+              "id": "p2-q1",
+              "prompt": "How does data travel across the internet when you click a video?",
+              "options": [
+                "It gets chopped into tiny packets that travel to your device.",
+                "A tiny bird flies it straight to your iPad.",
+                "It travels in one giant solid block."
+              ],
+              "answer": 0,
+              "explain": "Yes! Tiny packets travel across routers and reassemble on your screen."
+            },
+            {
+              "id": "p2-q2",
+              "prompt": "What do routers and servers help do?",
+              "options": [
+                "Only turn up screen brightness.",
+                "Direct traffic and store/send the websites and videos you ask for.",
+                "Print paper copies of every webpage."
+              ],
+              "answer": 1,
+              "explain": "Nailed it \u2014 servers store stuff, routers help it find the right IP address."
+            },
+            {
+              "id": "p2-q3",
+              "prompt": "What's the big idea behind how modern AI works?",
+              "options": [
+                "Magic spells hidden in the keyboard.",
+                "Spotting patterns in data to make predictions.",
+                "Copying one single human brain."
+              ],
+              "answer": 1,
+              "explain": "No magic \u2014 just fast pattern recognition and predictions."
+            }
+          ]
+        },
+        {
+          "id": "pack-3",
+          "checkpointId": "pack-3",
+          "label": "Pack 3",
+          "title": "Pack 3: Coding & Machine Learning",
+          "coins": 20,
+          "videos": [
+            {
+              "title": "5. Coding for Kids Explained (CodeMonkey \u00b7 3:31)",
+              "url": "https://www.youtube.com/watch?v=g1J4181W8ss"
+            },
+            {
+              "title": "6. What is Machine Learning? (Code.org \u00b7 2:56)",
+              "url": "https://www.youtube.com/watch?v=OeU5m6vRyCk"
+            }
+          ],
+          "questions": [
+            {
+              "id": "p3-q1",
+              "prompt": "What is coding?",
+              "options": [
+                "Writing clear instructions in a language computers understand.",
+                "Pressing random keys as fast as possible.",
+                "Unplugging the computer to restart it."
+              ],
+              "answer": 0,
+              "explain": "Right! Code tells computers exactly what to do."
+            },
+            {
+              "id": "p3-q2",
+              "prompt": "How is machine learning different from normal coding?",
+              "options": [
+                "In machine learning, the computer learns patterns from data instead of only fixed hand-written rules.",
+                "Machine learning only works on Saturdays.",
+                "Normal coding uses electricity, machine learning doesn't."
+              ],
+              "answer": 0,
+              "explain": "Awesome \u2014 you feed examples, and the model learns its own patterns!"
+            },
+            {
+              "id": "p3-q3",
+              "prompt": "Where do you probably run into machine learning every day?",
+              "options": [
+                "In video recommendations, voice assistants, and smart filters.",
+                "Inside a wooden pencil.",
+                "Only on spaceships."
+              ],
+              "answer": 0,
+              "explain": "Spot on \u2014 ML is already behind apps you use every week."
+            }
+          ]
+        },
+        {
+          "id": "pack-4",
+          "checkpointId": "pack-4",
+          "label": "Pack 4",
+          "title": "Pack 4: Neural Networks & Training Data Bias",
+          "coins": 20,
+          "videos": [
+            {
+              "title": "7. How Neural Networks Work (Code.org \u00b7 5:04)",
+              "url": "https://www.youtube.com/watch?v=JrXazCEACVo"
+            },
+            {
+              "title": "8. Training Data & Bias (Code.org \u00b7 2:40)",
+              "url": "https://www.youtube.com/watch?v=x2mRoFNm22g"
+            }
+          ],
+          "questions": [
+            {
+              "id": "p4-q1",
+              "prompt": "How does a neural network decide what an image is?",
+              "options": [
+                "Layers of simple maths nodes look for edges, shapes, and patterns together.",
+                "It asks a random person on the phone.",
+                "It only checks the very first pixel."
+              ],
+              "answer": 0,
+              "explain": "Boom! Layers build up from simple lines to full objects."
+            },
+            {
+              "id": "p4-q2",
+              "prompt": "What happens if an AI's training data is biased or missing groups?",
+              "options": [
+                "Its guesses become unfair or less accurate for the missing groups.",
+                "The computer screen gets bigger.",
+                "Nothing changes at all."
+              ],
+              "answer": 0,
+              "explain": "Exactly \u2014 biased data leads to biased predictions."
+            },
+            {
+              "id": "p4-q3",
+              "prompt": "What's the best way to fix a biased dataset?",
+              "options": [
+                "Add a wider, fairer mix of accurate examples.",
+                "Remove half the examples at random.",
+                "Hide the problem and hope nobody notices."
+              ],
+              "answer": 0,
+              "explain": "Nice! Diverse, clean examples make AI fairer for everyone."
+            }
+          ]
+        },
+        {
+          "id": "pack-5",
+          "checkpointId": "pack-5",
+          "label": "Pack 5",
+          "title": "Pack 5: AI Ethics, Privacy & Robotics Careers",
+          "coins": 20,
+          "videos": [
+            {
+              "title": "9. Ethics & AI: Privacy & Future of Work (Code.org \u00b7 3:27)",
+              "url": "https://www.youtube.com/watch?v=zNxw5gJtHLc"
+            },
+            {
+              "title": "10. Careers for Kids: Robotics (Learn Bright \u00b7 4:12)",
+              "url": "https://www.youtube.com/watch?v=0dwkGhRPQW4"
+            }
+          ],
+          "questions": [
+            {
+              "id": "p5-q1",
+              "prompt": "What's a smart privacy rule when using AI apps?",
+              "options": [
+                "Never share private info like your full address, passwords, or secret codes.",
+                "Post your password so the AI remembers you.",
+                "Share everything because AI deletes it automatically."
+              ],
+              "answer": 0,
+              "explain": "Smart move! Keep personal details private online."
+            },
+            {
+              "id": "p5-q2",
+              "prompt": "What do robotics engineers and technicians use to build real-world robots?",
+              "options": [
+                "Only cardboard and tape.",
+                "Tools like software, circuits, sensors, and sometimes 3D printers.",
+                "Just a calculator."
+              ],
+              "answer": 1,
+              "explain": "Right! Hardware, electronics, and code all work together."
+            },
+            {
+              "id": "p5-q3",
+              "prompt": "How can AI and robots help people in the future?",
+              "options": [
+                "By helping with tough or repetitive jobs so humans can focus on creative work.",
+                "By turning off all schools forever.",
+                "By replacing every friend and family member."
+              ],
+              "answer": 0,
+              "explain": "You've crushed all 5 packs! Module 2 is ready when you are."
+            }
+          ]
+        }
       ]
     },
     {
@@ -107,7 +444,17 @@
         "Quick, Draw! looks for simple big shapes first\u2014draw the outline cleanly before adding tiny details.",
         "If the AI guesses wrong, try changing the angle or drawing the most recognisable part first.",
         "Keep it fast and relaxed\u2014it's testing how well it recognises sketches, not how fancy they look."
-      ]
+      ],
+      "mission": {
+        "badge": "Lab Mission",
+        "title": "Beat the Sketch-Guesser!",
+        "steps": [
+          "Tap Launch Lab \u2197 below to open Google Quick, Draw! in a new tab.",
+          "Play 2 full rounds (6 sketches per round) and see what guesses the AI shouts out.",
+          "Try drawing the big outline first \u2014 notice which simple shapes make it guess faster."
+        ],
+        "promptLabel": "Quick Note (optional): Which sketch tricked the AI the most \u2014 and why?"
+      }
     },
     {
       "id": "module-03",
@@ -136,7 +483,7 @@
         {
           "id": "dataset-clip",
           "title": "How Computers Learn From Examples",
-          "url": "REPLACE_WITH_CURATED_YOUTUBE_URL",
+          "url": "https://www.youtube.com/watch?v=x2mRoFNm22g",
           "openMode": "embed"
         }
       ],
@@ -145,7 +492,100 @@
         "Garbage in, garbage out: if examples are messy or one-sided, the AI learns messy rules.",
         "Look for 'missing groups' in your sorting activity\u2014what kinds of examples got left out?",
         "Spot bias by asking: would this rule stay fair for everyone, not just the first example?"
-      ]
+      ],
+      "card": {
+        "checkpointId": "read",
+        "badge": "Data Card",
+        "title": "Garbage In, Garbage Out",
+        "points": [
+          "Training data is the stack of examples we show an AI so it can learn. Better examples usually mean smarter guesses.",
+          "If examples are messy, wrongly labelled, or only show one type of thing, the AI learns unfair or broken rules \u2014 that's called bias.",
+          "Smart builders ask: 'Who or what is missing from this pile of examples?'"
+        ],
+        "buttonLabel": "Got It! (+25 coins)"
+      },
+      "sortingActivity": {
+        "checkpointId": "activity",
+        "title": "Sort the Training Data",
+        "instructions": "Tap a card, then tap Good Data or Biased / Messy to sort all 6 examples.",
+        "items": [
+          {
+            "id": "s1",
+            "text": "Dog photos from 10 different breeds, sizes, and backgrounds",
+            "bucket": "good",
+            "why": "Lots of variety helps the AI recognise all kinds of dogs."
+          },
+          {
+            "id": "s2",
+            "text": "Only photos of golden retrievers taken inside one house",
+            "bucket": "biased",
+            "why": "Too narrow \u2014 it might miss pugs, huskies, or dogs outside!"
+          },
+          {
+            "id": "s3",
+            "text": "Sketches drawn by kids and adults from around the world",
+            "bucket": "good",
+            "why": "Different drawing styles make the model fairer for everyone."
+          },
+          {
+            "id": "s4",
+            "text": "A blurry photo of a sandwich labelled 'cat'",
+            "bucket": "biased",
+            "why": "Wrong labels confuse the AI and pollute its rules."
+          },
+          {
+            "id": "s5",
+            "text": "Voice clips from people with lots of different accents",
+            "bucket": "good",
+            "why": "More accents means the AI understands more people equally."
+          },
+          {
+            "id": "s6",
+            "text": "Testing a new game rule with only your one best friend",
+            "bucket": "biased",
+            "why": "One person isn't enough to spot unfair edge cases."
+          }
+        ]
+      },
+      "quiz": {
+        "checkpointId": "quiz",
+        "title": "Module 3 Quick Quiz",
+        "questions": [
+          {
+            "id": "m3-q1",
+            "prompt": "If you train an AI using ONLY red apples, what happens when it sees a green apple?",
+            "options": [
+              "It might get confused and say it's not an apple.",
+              "It instantly knows every fruit on Earth.",
+              "It changes the apple's colour to red."
+            ],
+            "answer": 0,
+            "explain": "Exactly! If green apples weren't in its training data, it won't expect them."
+          },
+          {
+            "id": "m3-q2",
+            "prompt": "What does 'bias' mean in AI?",
+            "options": [
+              "The computer screen needs cleaning.",
+              "One-sided or incomplete data leads to unfair results for some groups.",
+              "The Wi-Fi is running slowly."
+            ],
+            "answer": 1,
+            "explain": "You've got it \u2014 biased examples create biased predictions."
+          },
+          {
+            "id": "m3-q3",
+            "prompt": "Which change makes a training dataset fairer and more accurate?",
+            "options": [
+              "Adding a wider mix of clear, correctly labelled examples.",
+              "Deleting half the examples randomly.",
+              "Turning the screen brightness up."
+            ],
+            "answer": 0,
+            "explain": "Boom \u2014 diverse, accurate examples beat messy shortcuts every time."
+          }
+        ]
+      }
     },
     {
       "id": "module-04",
@@ -183,7 +623,17 @@
         "Give each class different angles, distances, and lighting\u2014don't hold the object in one exact spot.",
         "If Teachable Machine confuses two classes, try recording against a cleaner background.",
         "Test it with a brand-new example you didn't train on\u2014that's the real accuracy test!"
-      ]
+      ],
+      "mission": {
+        "badge": "Creator Challenge",
+        "title": "Build Your Own 2-Class AI",
+        "steps": [
+          "Pick 1 fun pair to train: Thumbs Up vs Peace Sign, Water Bottle vs Mug, or Smile vs Surprised Face.",
+          "Open Teachable Machine, pick Image Project (Standard image model), and record 20+ samples per class from different angles.",
+          "Test it with a brand-new pose or distance \u2014 if it gets confused, try a cleaner background or more varied samples."
+        ],
+        "promptLabel": "Creator Log (optional): What two classes did you train, and did your model pass the test?"
+      }
     }
   ]
 }
