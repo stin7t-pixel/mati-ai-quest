@@ -412,7 +412,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 10px 14px;
+      padding: 12px 14px;
       margin-bottom: 8px;
       background: #0d131b;
       border: 1px solid var(--line-subtle);
@@ -423,9 +423,22 @@
       margin-bottom: 0;
     }
 
+    .link-info {
+      flex: 1;
+      min-width: 0;
+    }
+
     .link-title {
-      font-weight: 600;
+      display: block;
+      font-weight: 700;
       color: var(--ink);
+    }
+
+    .link-desc {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color: var(--muted);
     }
 
     .link-item.placeholder .link-title {
@@ -873,7 +886,8 @@
     </form>
     <p id="reward-error" role="alert"></p>
     <div class="redeem-history" id="redeem-history"></div>
-    <div class="actions">
+    <div class="actions" style="justify-content:space-between;flex-wrap:wrap;">
+      <button type="button" class="secondary" id="preview-toggle">Preview All: OFF</button>
       <button type="button" id="reward-lock">Lock Gate &amp; Close</button>
     </div>
   </dialog>
@@ -892,6 +906,8 @@
   <script>
     var STORAGE_KEY = "mati-ai-quest";
     var PIN_KEY = "mati-ai-quest-mario-pin";
+    var PREVIEW_KEY = "mati-ai-quest-preview";
+    var previewAll = localStorage.getItem(PREVIEW_KEY) === "1";
     var quest = null;
     var gateOpen = false;
     var notice = document.querySelector("#notice");
@@ -1361,11 +1377,12 @@
       var goodBtn = document.createElement("button");
       goodBtn.type = "button";
       goodBtn.className = "sort-bucket";
-      goodBtn.textContent = "Good Data";
+      var bucketCfg = sData.buckets || {};
+      goodBtn.textContent = bucketCfg.goodLabel || "Good Data";
       var biasBtn = document.createElement("button");
       biasBtn.type = "button";
       biasBtn.className = "sort-bucket biased";
-      biasBtn.textContent = "Biased / Messy";
+      biasBtn.textContent = bucketCfg.biasedLabel || "Biased / Messy";
       buckets.append(goodBtn, biasBtn);
 
       var status = document.createElement("p");
@@ -1409,7 +1426,7 @@
           redrawPool();
         } else {
           status.className = "sort-status err";
-          status.textContent = "Hmm, try the other bucket — think about whether this helps an AI stay fair and accurate.";
+          status.textContent = sData.wrongHint || "Hmm, try the other bucket — think about whether this helps an AI stay fair and accurate.";
         }
       }
 
@@ -1717,9 +1734,20 @@
           var isValid = /^https?:\/\//i.test(rawUrl);
           row.className = isValid ? "link-item" : "link-item placeholder";
 
+          var info = document.createElement("div");
+          info.className = "link-info";
+
           var title = document.createElement("span");
           title.className = "link-title";
           title.textContent = item.title || "Quest Resource";
+          info.append(title);
+
+          if (item.description) {
+            var desc = document.createElement("p");
+            desc.className = "link-desc";
+            desc.textContent = item.description;
+            info.append(desc);
+          }
 
           if (isValid) {
             var isYouTube = /youtube\.com|youtu\.be/i.test(rawUrl);
@@ -1730,27 +1758,29 @@
               linkEl.target = "_blank";
               linkEl.rel = "noopener noreferrer";
               linkEl.style.textDecoration = "none";
+              linkEl.style.flexShrink = "0";
               var labBtn = document.createElement("button");
               labBtn.type = "button";
               labBtn.className = "secondary";
               labBtn.textContent = "Launch Lab ↗";
               linkEl.append(labBtn);
-              row.append(title, linkEl);
+              row.append(info, linkEl);
             } else {
               var btn = document.createElement("button");
               btn.type = "button";
               btn.className = "secondary";
+              btn.style.flexShrink = "0";
               btn.textContent = "Open";
               btn.addEventListener("click", function () {
                 openLinkViewer(item.title || "Quest Resource", rawUrl);
               });
-              row.append(title, btn);
+              row.append(info, btn);
             }
           } else {
             var badge = document.createElement("span");
             badge.className = "link-badge";
             badge.textContent = "Coming soon";
-            row.append(title, badge);
+            row.append(info, badge);
           }
 
           linksList.append(row);
@@ -1803,7 +1833,7 @@
           coinsEarned: 0,
           checkpointsCompleted: []
         };
-        var unlocked = progress.status === "unlocked";
+        var unlocked = previewAll || progress.status === "unlocked";
         var doneCount = Array.isArray(progress.checkpointsCompleted)
           ? progress.checkpointsCompleted.length
           : 0;
@@ -1839,7 +1869,7 @@
 
         var status = document.createElement("div");
         status.className = "status";
-        status.textContent = unlocked ? "Unlocked" : "Locked";
+        status.textContent = (previewAll && progress.status !== "unlocked") ? "Preview" : (unlocked ? "Unlocked" : "Locked");
 
         card.append(badge, copy, status);
         list.append(card);
@@ -1902,6 +1932,10 @@
       var avail = availableCoins();
       document.querySelector("#reward-available").textContent = avail;
       document.querySelector("#reward-redeemed").textContent = quest.state.coinsRedeemed;
+      var pBtn = document.querySelector("#preview-toggle");
+      if (pBtn) {
+        pBtn.textContent = previewAll ? "Preview All: ON" : "Preview All: OFF";
+      }
 
       document.querySelectorAll("#reward-presets button").forEach(function (btn) {
         var amt = Number(btn.getAttribute("data-amount"));
@@ -1980,6 +2014,14 @@
         document.querySelector("#custom-amount").value = "";
         document.querySelector("#custom-label").value = "";
       }
+    });
+
+    document.querySelector("#preview-toggle").addEventListener("click", function () {
+      previewAll = !previewAll;
+      localStorage.setItem(PREVIEW_KEY, previewAll ? "1" : "0");
+      render(quest);
+      renderRewardModal();
+      say(previewAll ? "Parent preview ON: all modules open to test." : "Parent preview OFF: sequential locks active.");
     });
 
     document.querySelector("#reward-lock").addEventListener("click", function () {
@@ -2104,6 +2146,11 @@
         "status": "locked",
         "coinsEarned": 0,
         "checkpointsCompleted": []
+      },
+      "module-05": {
+        "status": "locked",
+        "coinsEarned": 0,
+        "checkpointsCompleted": []
       }
     },
     "bonusCoins": 0
@@ -2118,27 +2165,27 @@
       "checkpoints": [
         {
           "id": "pack-1",
-          "label": "Pack 1 Quiz (Videos 1\u20132: AI & Robot Commands)",
+          "label": "Pack 1 Quiz (Videos 1–2: AI & Robot Commands)",
           "coins": 20
         },
         {
           "id": "pack-2",
-          "label": "Pack 2 Quiz (Videos 3\u20134: Internet & How AI Works)",
+          "label": "Pack 2 Quiz (Videos 3–4: Internet & How AI Works)",
           "coins": 20
         },
         {
           "id": "pack-3",
-          "label": "Pack 3 Quiz (Videos 5\u20136: Coding & Machine Learning)",
+          "label": "Pack 3 Quiz (Videos 5–6: Coding & Machine Learning)",
           "coins": 20
         },
         {
           "id": "pack-4",
-          "label": "Pack 4 Quiz (Videos 7\u20138: Neural Nets & Bias)",
+          "label": "Pack 4 Quiz (Videos 7–8: Neural Nets & Bias)",
           "coins": 20
         },
         {
           "id": "pack-5",
-          "label": "Pack 5 Quiz (Videos 9\u201310: Ethics & Robotics)",
+          "label": "Pack 5 Quiz (Videos 9–10: Ethics & Robotics)",
           "coins": 20
         }
       ],
@@ -2230,11 +2277,11 @@
           "coins": 20,
           "videos": [
             {
-              "title": "1. What Is AI? (Tech For Kiddies \u00b7 3:20)",
+              "title": "1. What Is AI? (Tech For Kiddies · 3:20)",
               "url": "https://www.youtube.com/watch?v=PrPCyHIsz2M"
             },
             {
-              "title": "2. Tell the Robot What to Do (Tech For Kiddies \u00b7 1:59)",
+              "title": "2. Tell the Robot What to Do (Tech For Kiddies · 1:59)",
               "url": "https://www.youtube.com/watch?v=0ScYWHlmfSo"
             }
           ],
@@ -2282,11 +2329,11 @@
           "coins": 20,
           "videos": [
             {
-              "title": "3. How Does The Internet Work? (Tech For Kiddies \u00b7 6:06)",
+              "title": "3. How Does The Internet Work? (Tech For Kiddies · 6:06)",
               "url": "https://www.youtube.com/watch?v=onM8NWr3WE8"
             },
             {
-              "title": "4. How AI Works (Code.org \u00b7 1:30)",
+              "title": "4. How AI Works (Code.org · 1:30)",
               "url": "https://www.youtube.com/watch?v=Ok-xpKjKp2g"
             }
           ],
@@ -2311,7 +2358,7 @@
                 "Print paper copies of every webpage."
               ],
               "answer": 1,
-              "explain": "Nailed it \u2014 servers store stuff, routers help it find the right IP address."
+              "explain": "Nailed it — servers store stuff, routers help it find the right IP address."
             },
             {
               "id": "p2-q3",
@@ -2322,7 +2369,7 @@
                 "Copying one single human brain."
               ],
               "answer": 1,
-              "explain": "No magic \u2014 just fast pattern recognition and predictions."
+              "explain": "No magic — just fast pattern recognition and predictions."
             }
           ]
         },
@@ -2334,11 +2381,11 @@
           "coins": 20,
           "videos": [
             {
-              "title": "5. Coding for Kids Explained (CodeMonkey \u00b7 3:31)",
+              "title": "5. Coding for Kids Explained (CodeMonkey · 3:31)",
               "url": "https://www.youtube.com/watch?v=g1J4181W8ss"
             },
             {
-              "title": "6. What is Machine Learning? (Code.org \u00b7 2:56)",
+              "title": "6. What is Machine Learning? (Code.org · 2:56)",
               "url": "https://www.youtube.com/watch?v=OeU5m6vRyCk"
             }
           ],
@@ -2363,7 +2410,7 @@
                 "Normal coding uses electricity, machine learning doesn't."
               ],
               "answer": 0,
-              "explain": "Awesome \u2014 you feed examples, and the model learns its own patterns!"
+              "explain": "Awesome — you feed examples, and the model learns its own patterns!"
             },
             {
               "id": "p3-q3",
@@ -2374,7 +2421,7 @@
                 "Only on spaceships."
               ],
               "answer": 0,
-              "explain": "Spot on \u2014 ML is already behind apps you use every week."
+              "explain": "Spot on — ML is already behind apps you use every week."
             }
           ]
         },
@@ -2386,11 +2433,11 @@
           "coins": 20,
           "videos": [
             {
-              "title": "7. How Neural Networks Work (Code.org \u00b7 5:04)",
+              "title": "7. How Neural Networks Work (Code.org · 5:04)",
               "url": "https://www.youtube.com/watch?v=JrXazCEACVo"
             },
             {
-              "title": "8. Training Data & Bias (Code.org \u00b7 2:40)",
+              "title": "8. Training Data & Bias (Code.org · 2:40)",
               "url": "https://www.youtube.com/watch?v=x2mRoFNm22g"
             }
           ],
@@ -2415,7 +2462,7 @@
                 "Nothing changes at all."
               ],
               "answer": 0,
-              "explain": "Exactly \u2014 biased data leads to biased predictions."
+              "explain": "Exactly — biased data leads to biased predictions."
             },
             {
               "id": "p4-q3",
@@ -2438,11 +2485,11 @@
           "coins": 20,
           "videos": [
             {
-              "title": "9. Ethics & AI: Privacy & Future of Work (Code.org \u00b7 3:27)",
+              "title": "9. Ethics & AI: Privacy & Future of Work (Code.org · 3:27)",
               "url": "https://www.youtube.com/watch?v=zNxw5gJtHLc"
             },
             {
-              "title": "10. Careers for Kids: Robotics (Learn Bright \u00b7 4:12)",
+              "title": "10. Careers for Kids: Robotics (Learn Bright · 4:12)",
               "url": "https://www.youtube.com/watch?v=0dwkGhRPQW4"
             }
           ],
@@ -2487,7 +2534,7 @@
     {
       "id": "module-02",
       "order": 2,
-      "title": "Quick-Draw Lab",
+      "title": "Interactive AI Labs (6 Games)",
       "type": "sandbox",
       "coinCap": 100,
       "checkpoints": [
@@ -2507,24 +2554,60 @@
           "id": "quick-draw",
           "title": "Google Quick, Draw!",
           "url": "https://quickdraw.withgoogle.com/",
-          "openMode": "newTab"
+          "openMode": "newTab",
+          "description": "Sketch the prompted word in 20 seconds while Google's neural network guesses in real time. Draw the big outline first and play 2 rounds (6 sketches each) to see what tricks it."
+        },
+        {
+          "id": "ai-for-oceans",
+          "title": "AI for Oceans (Code.org)",
+          "url": "https://studio.code.org/courses/oceans/units/1",
+          "openMode": "newTab",
+          "description": "Label ocean creatures vs. rubbish to train a machine-learning bot, then watch how it sorts new objects on its own. Keep going to teach the AI a brand-new word (like spooky or fierce) and spot where biased examples trip it up."
+        },
+        {
+          "id": "autodraw",
+          "title": "AutoDraw (Google)",
+          "url": "https://www.autodraw.com/",
+          "openMode": "newTab",
+          "description": "Scribble any rough shape on the canvas and watch the AI suggest neat, artist-drawn icons along the top bar. Tap a suggestion to swap your doodle, then mix in colour, shapes, or text to design something cool."
+        },
+        {
+          "id": "semantris",
+          "title": "Semantris (Google AI)",
+          "url": "https://experiments.withgoogle.com/semantris",
+          "openMode": "newTab",
+          "description": "Type a clue word related to the highlighted target word and watch the AI re-rank the list by meaning. Try Arcade for fast-paced play or Blocks to take your time solving word puzzles."
+        },
+        {
+          "id": "say-what-you-see",
+          "title": "Say What You See (Google Arts & Culture)",
+          "url": "https://artsandculture.google.com/experiment/say-what-you-see/jwG3m7wQShZngw?hl=en",
+          "openMode": "newTab",
+          "description": "Study the AI-generated picture and write a short prompt (up to 120 characters) describing what you see. Google AI creates a new image from your words and scores how closely it matches — you get 3 tries per level."
+        },
+        {
+          "id": "blob-opera",
+          "title": "Blob Opera (Google Arts & Culture)",
+          "url": "https://artsandculture.google.com/experiment/blob-opera/AAHWrq360NcGbw?hl=en",
+          "openMode": "newTab",
+          "description": "Drag the four opera blobs up and down to change pitch, or forwards and backwards to switch vowel sounds. A machine-learning model harmonises your moves live — no singing skills needed, and try the city tours too!"
         }
       ],
       "bananaPrompt": "You are Banana, helping Matias inside Quick, Draw! Suggest simple angle or shape hints if the AI misses his sketch. Keep it upbeat and never draw for him.",
       "bananaHints": [
-        "Quick, Draw! looks for simple big shapes first\u2014draw the outline cleanly before adding tiny details.",
+        "Quick, Draw! looks for simple big shapes first—draw the outline cleanly before adding tiny details.",
         "If the AI guesses wrong, try changing the angle or drawing the most recognisable part first.",
-        "Keep it fast and relaxed\u2014it's testing how well it recognises sketches, not how fancy they look."
+        "Keep it fast and relaxed—it's testing how well it recognises sketches, not how fancy they look."
       ],
       "mission": {
         "badge": "Lab Mission",
         "title": "Beat the Sketch-Guesser!",
         "steps": [
-          "Tap Launch Lab \u2197 below to open Google Quick, Draw! in a new tab.",
-          "Play 2 full rounds (6 sketches per round) and see what guesses the AI shouts out.",
-          "Try drawing the big outline first \u2014 notice which simple shapes make it guess faster."
+          "Start with Google Quick, Draw! (Launch Lab ↗ below) and play 2 full rounds (6 sketches per round).",
+          "Try all 5 other interactive AI labs right here in Module 2 — AI for Oceans, AutoDraw, Semantris, Say What You See, and Blob Opera.",
+          "Compare which AI surprised you the most and jot a quick thought below."
         ],
-        "promptLabel": "Quick Note (optional): Which sketch tricked the AI the most \u2014 and why?"
+        "promptLabel": "Quick Note (optional): Which sketch tricked the AI the most — and why?"
       }
     },
     {
@@ -2561,7 +2644,7 @@
       "bananaPrompt": "You are Banana. Help Matias spot 'tricky' or messy examples that confuse an AI model. Give hints without handing over the quiz answers.",
       "bananaHints": [
         "Garbage in, garbage out: if examples are messy or one-sided, the AI learns messy rules.",
-        "Look for 'missing groups' in your sorting activity\u2014what kinds of examples got left out?",
+        "Look for 'missing groups' in your sorting activity—what kinds of examples got left out?",
         "Spot bias by asking: would this rule stay fair for everyone, not just the first example?"
       ],
       "card": {
@@ -2570,7 +2653,7 @@
         "title": "Garbage In, Garbage Out",
         "points": [
           "Training data is the stack of examples we show an AI so it can learn. Better examples usually mean smarter guesses.",
-          "If examples are messy, wrongly labelled, or only show one type of thing, the AI learns unfair or broken rules \u2014 that's called bias.",
+          "If examples are messy, wrongly labelled, or only show one type of thing, the AI learns unfair or broken rules — that's called bias.",
           "Smart builders ask: 'Who or what is missing from this pile of examples?'"
         ],
         "buttonLabel": "Got It! (+25 coins)"
@@ -2590,7 +2673,7 @@
             "id": "s2",
             "text": "Only photos of golden retrievers taken inside one house",
             "bucket": "biased",
-            "why": "Too narrow \u2014 it might miss pugs, huskies, or dogs outside!"
+            "why": "Too narrow — it might miss pugs, huskies, or dogs outside!"
           },
           {
             "id": "s3",
@@ -2642,7 +2725,7 @@
               "The Wi-Fi is running slowly."
             ],
             "answer": 1,
-            "explain": "You've got it \u2014 biased examples create biased predictions."
+            "explain": "You've got it — biased examples create biased predictions."
           },
           {
             "id": "m3-q3",
@@ -2653,7 +2736,7 @@
               "Turning the screen brightness up."
             ],
             "answer": 0,
-            "explain": "Boom \u2014 diverse, accurate examples beat messy shortcuts every time."
+            "explain": "Boom — diverse, accurate examples beat messy shortcuts every time."
           }
         ]
       }
@@ -2686,14 +2769,15 @@
           "id": "teachable-machine",
           "title": "Teachable Machine",
           "url": "https://teachablemachine.withgoogle.com/train",
-          "openMode": "newTab"
+          "openMode": "newTab",
+          "description": "Pick Image Project (Standard image model), create 2 classes, and record 20+ samples per class from different angles and lighting. Train the model, then test it with a brand-new pose to see how well it generalises."
         }
       ],
       "bananaPrompt": "You are Banana. Coach Matias on lighting, backgrounds, and variety when his Teachable Machine model gets confused.",
       "bananaHints": [
-        "Give each class different angles, distances, and lighting\u2014don't hold the object in one exact spot.",
+        "Give each class different angles, distances, and lighting—don't hold the object in one exact spot.",
         "If Teachable Machine confuses two classes, try recording against a cleaner background.",
-        "Test it with a brand-new example you didn't train on\u2014that's the real accuracy test!"
+        "Test it with a brand-new example you didn't train on—that's the real accuracy test!"
       ],
       "mission": {
         "badge": "Creator Challenge",
@@ -2701,9 +2785,206 @@
         "steps": [
           "Pick 1 fun pair to train: Thumbs Up vs Peace Sign, Water Bottle vs Mug, or Smile vs Surprised Face.",
           "Open Teachable Machine, pick Image Project (Standard image model), and record 20+ samples per class from different angles.",
-          "Test it with a brand-new pose or distance \u2014 if it gets confused, try a cleaner background or more varied samples."
+          "Test it with a brand-new pose or distance — if it gets confused, try a cleaner background or more varied samples."
         ],
         "promptLabel": "Creator Log (optional): What two classes did you train, and did your model pass the test?"
+      }
+    },
+    {
+      "id": "module-05",
+      "order": 5,
+      "title": "Meet the AI Squad (Everyday AI Tools)",
+      "type": "standard",
+      "coinCap": 100,
+      "checkpoints": [
+        {
+          "id": "read",
+          "label": "Read AI Squad Card",
+          "coins": 25
+        },
+        {
+          "id": "activity",
+          "label": "Tool-Matcher Sorting Game",
+          "coins": 35
+        },
+        {
+          "id": "quiz",
+          "label": "Complete Tool-Picker Quiz",
+          "coins": 40
+        }
+      ],
+      "viewerLinks": [
+        {
+          "id": "gemini",
+          "title": "Gemini (Google)",
+          "url": "https://gemini.google.com/",
+          "openMode": "newTab",
+          "description": "The Connected Explorer — built to work across Google Search, YouTube, Docs, images, and voice. Ask Gus or Mario before signing into any account."
+        },
+        {
+          "id": "chatgpt",
+          "title": "ChatGPT (OpenAI)",
+          "url": "https://chatgpt.com/",
+          "openMode": "newTab",
+          "description": "The All-Rounder — great for brainstorming ideas, explaining tricky topics step by step, writing drafts, and quick coding help. (Parent supervision required.)"
+        },
+        {
+          "id": "claude",
+          "title": "Claude (Anthropic)",
+          "url": "https://claude.ai/",
+          "openMode": "newTab",
+          "description": "The Careful Writer & Builder — shines on longer stories, clear writing, deep thinking, and building code projects. (Parent supervision required.)"
+        },
+        {
+          "id": "perplexity",
+          "title": "Perplexity",
+          "url": "https://www.perplexity.ai/",
+          "openMode": "newTab",
+          "description": "The Research Detective — answers questions with clickable web sources so you can fact-check every claim straight away."
+        },
+        {
+          "id": "notebooklm",
+          "title": "NotebookLM (Google)",
+          "url": "https://notebooklm.google.com/",
+          "openMode": "newTab",
+          "description": "The Study Sidekick — only answers from your own uploaded notes and PDFs, making it awesome for staying focused on school projects."
+        },
+        {
+          "id": "canva-ai",
+          "title": "Canva AI (Magic Studio)",
+          "url": "https://www.canva.com/magic/",
+          "openMode": "newTab",
+          "description": "The Design Creator — helps turn ideas into posters, school slides, thumbnails, and visual designs in minutes. (Bonus mention: GitHub Copilot is great to explore later for pro coding.)"
+        }
+      ],
+      "bananaPrompt": "You are Banana, helping Matias learn what popular everyday AI tools are good at and how to use them safely with a grown-up. Never reveal quiz answers.",
+      "bananaHints": [
+        "Different AIs have different superpowers — pick the tool that fits your mission instead of using one for everything.",
+        "Always check sources! Tools like Perplexity show links, and NotebookLM sticks only to the notes you give it.",
+        "Safety rule: most AI accounts are 13+ or parent-supervised, and never share passwords, your home address, or private info."
+      ],
+      "card": {
+        "checkpointId": "read",
+        "badge": "AI Squad Card",
+        "title": "6 Everyday AI Tools & Their Superpowers",
+        "points": [
+          "Gemini (Google) — Connected Explorer: works across Google Search, YouTube, Docs, images, and voice.",
+          "ChatGPT (OpenAI) — All-Rounder: awesome for brainstorming, step-by-step explanations, writing drafts, and quick coding help.",
+          "Claude (Anthropic) — Careful Writer & Builder: great for long stories, clear writing, deep reasoning, and coding projects.",
+          "Perplexity — Research Detective: answers questions with clickable live web sources so you can double-check facts.",
+          "NotebookLM (Google) — Study Sidekick: only answers from your own uploaded notes/PDFs so it stays focused on your topic.",
+          "Canva AI (Magic Studio) — Design Creator: helps build posters, school slides, and thumbnails fast. (Save GitHub Copilot for when you dive into pro coding later!)"
+        ],
+        "buttonLabel": "Got It! (+25 coins)"
+      },
+      "sortingActivity": {
+        "checkpointId": "activity",
+        "title": "Match the AI Tool to Its Role",
+        "instructions": "Tap a card, then tap the matching squad group to sort all 6 tools.",
+        "buckets": {
+          "goodLabel": "Chat, Writing & Study",
+          "biasedLabel": "Search, Sources & Visuals"
+        },
+        "wrongHint": "Not quite — think about whether this tool shines more for chatting/writing/studying or searching/visuals!",
+        "items": [
+          {
+            "id": "t1",
+            "text": "ChatGPT — brainstorming ideas & explaining homework step by step",
+            "bucket": "good",
+            "why": "Yep! ChatGPT is an everyday chat and brainstorming all-rounder."
+          },
+          {
+            "id": "t2",
+            "text": "Perplexity — answering questions with clickable web links to fact-check",
+            "bucket": "biased",
+            "why": "Spot on! Perplexity focuses on live search and checking sources."
+          },
+          {
+            "id": "t3",
+            "text": "Claude — writing clear stories and carefully thinking through big projects",
+            "bucket": "good",
+            "why": "Nailed it! Claude shines at careful writing and long-form thinking."
+          },
+          {
+            "id": "t4",
+            "text": "Canva AI — designing posters, school slides, and YouTube thumbnails",
+            "bucket": "biased",
+            "why": "Right! Canva AI is built for visual design and creative layouts."
+          },
+          {
+            "id": "t5",
+            "text": "NotebookLM — answering ONLY from your own uploaded notes and PDFs",
+            "bucket": "good",
+            "why": "Awesome! NotebookLM is your focused study sidekick."
+          },
+          {
+            "id": "t6",
+            "text": "Gemini — connecting Google Search, YouTube, images, and live info",
+            "bucket": "biased",
+            "why": "Boom! Gemini connects live web search, media, and visuals."
+          }
+        ]
+      },
+      "quiz": {
+        "checkpointId": "quiz",
+        "title": "Pick the Right AI Tool",
+        "questions": [
+          {
+            "id": "m5-q1",
+            "prompt": "You have a big PDF study guide and want an AI that ONLY answers from those notes. Which tool fits best?",
+            "options": [
+              "NotebookLM",
+              "Canva AI",
+              "Blob Opera"
+            ],
+            "answer": 0,
+            "explain": "Spot on! NotebookLM sticks strictly to the sources you upload."
+          },
+          {
+            "id": "m5-q2",
+            "prompt": "You want to double-check a science fact and see clickable links to real websites. Which tool is built for that?",
+            "options": [
+              "Perplexity",
+              "AutoDraw",
+              "Quick, Draw!"
+            ],
+            "answer": 0,
+            "explain": "Exactly! Perplexity lists its web sources so you can fact-check."
+          },
+          {
+            "id": "m5-q3",
+            "prompt": "You need to design a colourful school poster and presentation slides. Which AI tool helps most?",
+            "options": [
+              "Canva AI (Magic Studio)",
+              "Semantris",
+              "Perplexity"
+            ],
+            "answer": 0,
+            "explain": "Yes! Canva AI is the Design Creator of the squad."
+          },
+          {
+            "id": "m5-q4",
+            "prompt": "You're already working across Google Search, YouTube, Docs, and images. Which AI plugs right in?",
+            "options": [
+              "Gemini",
+              "Quick, Draw!",
+              "Blob Opera"
+            ],
+            "answer": 0,
+            "explain": "Nice! Gemini connects across Google's everyday apps and media."
+          },
+          {
+            "id": "m5-q5",
+            "prompt": "What's the golden safety rule before using ANY everyday AI platform?",
+            "options": [
+              "Type your full address and password so it knows you.",
+              "Ask a grown-up before making an account and never share private info.",
+              "Trust every answer without checking."
+            ],
+            "answer": 1,
+            "explain": "10/10! Keep accounts parent-supervised and personal details private."
+          }
+        ]
       }
     }
   ]
