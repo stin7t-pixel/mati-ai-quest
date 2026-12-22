@@ -38,6 +38,11 @@
         "status": "locked",
         "coinsEarned": 0,
         "checkpointsCompleted": []
+      },
+      "module-06": {
+        "status": "locked",
+        "coinsEarned": 0,
+        "checkpointsCompleted": []
       }
     },
     "bonusCoins": 0
@@ -872,6 +877,175 @@
             "explain": "10/10! Keep accounts parent-supervised and personal details private."
           }
         ]
+      }
+    },
+    {
+      "id": "module-06",
+      "order": 6,
+      "title": "Prompt Power-Up & Fact-Check Boss",
+      "type": "standard",
+      "coinCap": 150,
+      "checkpoints": [
+        {
+          "id": "read",
+          "label": "Read Prompt Power-Up Rules",
+          "coins": 25
+        },
+        {
+          "id": "activity",
+          "label": "Defeat the Hallucination Bot!",
+          "coins": 35
+        },
+        {
+          "id": "quiz",
+          "label": "Boss Battle Quiz (5/5)",
+          "coins": 50
+        },
+        {
+          "id": "boss-prompt",
+          "label": "Write Your Own Super-Prompt",
+          "coins": 40
+        }
+      ],
+      "viewerLinks": [],
+      "bananaPrompt": "You are Banana, coaching Matias through the final Boss Level: writing sharp prompts and catching Hallucination Bot tricks. Never give away quiz answers.",
+      "bananaHints": [
+        "Super-prompt formula: Role + Specific Task + Examples + Safety Check. Better clues in = way better answers out!",
+        "Remember the Hallucination Bot: AI can sound 100% confident even when it completely invents a silly fact.",
+        "When you beat Module 6, you unlock the +100 coin Quest Champion finale bonus and earn all your Victory Badges!"
+      ],
+      "card": {
+        "checkpointId": "read",
+        "badge": "Boss Rules",
+        "title": "The 6 Prompt Power-Ups",
+        "points": [
+          "1. Be Specific — give exact details, not just one word.",
+          "2. Give It a Role — e.g. 'Act like a science coach or game designer.'",
+          "3. Show Examples — just like Module 4, good examples beat wild guesses!",
+          "4. Keep It Safe — never type passwords, addresses, or private info.",
+          "5. Check Facts — beware the Hallucination Bot! Verify with Perplexity or a trusted adult.",
+          "6. Test & Tweak — just like Say What You See, upgrade your prompt until it nails the goal!"
+        ],
+        "buttonLabel": "Power Up! (+25 coins)"
+      },
+      "sortingActivity": {
+        "checkpointId": "activity",
+        "title": "Defeat the Hallucination Bot!",
+        "instructions": "Tap a card, then sort each AI answer into Fact-Checked & Smart or Hallucination / Risky.",
+        "buckets": {
+          "goodLabel": "Fact-Checked & Smart",
+          "biasedLabel": "Hallucination / Risky"
+        },
+        "wrongHint": "Watch out! Ask yourself: is this backed by real facts and safe to use, or is it a sneaky Hallucination Bot trick?",
+        "items": [
+          {
+            "id": "b1",
+            "text": "Bot says: 'Space Penguins invented pizza in 1892 — I am 100% sure!'",
+            "bucket": "biased",
+            "why": "Busted! Super confident tone doesn't make a silly claim true."
+          },
+          {
+            "id": "b2",
+            "text": "Checking an AI's science claim against a real website or trusted adult",
+            "bucket": "good",
+            "why": "Nice! Fact-checking beats hallucinations every single time."
+          },
+          {
+            "id": "b3",
+            "text": "Asking: 'Act like a maths coach and show me step 1 of this fraction problem'",
+            "bucket": "good",
+            "why": "Awesome prompt — clear role + specific task!"
+          },
+          {
+            "id": "b4",
+            "text": "Typing your home address and school password so the bot remembers you",
+            "bucket": "biased",
+            "why": "Shield up! Never share private personal info with any AI."
+          },
+          {
+            "id": "b5",
+            "text": "Copying a school report answer without reading or checking the links",
+            "bucket": "biased",
+            "why": "Risky! Always read, understand, and verify what the AI wrote."
+          },
+          {
+            "id": "b6",
+            "text": "Improving a vague prompt by adding age, goal, and an example",
+            "bucket": "good",
+            "why": "Pro move! Specific details turn weak prompts into super-prompts."
+          }
+        ]
+      },
+      "quiz": {
+        "checkpointId": "quiz",
+        "title": "Boss Battle Quiz",
+        "questions": [
+          {
+            "id": "m6-q1",
+            "prompt": "Which prompt will get the BEST answer from an AI?",
+            "options": [
+              "Space.",
+              "Act like an astronomy coach and explain how Saturn's rings formed for an 11-year-old in 3 short bullets.",
+              "Tell me stuff."
+            ],
+            "answer": 1,
+            "explain": "BOOM! Role + exact topic + audience + format = super-prompt."
+          },
+          {
+            "id": "m6-q2",
+            "prompt": "What is an AI 'hallucination'?",
+            "options": [
+              "When the screen brightness turns down.",
+              "When an AI confidently invents wrong or fake facts that sound totally real.",
+              "When the Wi-Fi switches off."
+            ],
+            "answer": 1,
+            "explain": "Spot on! Always fact-check — especially dates, stats, and history."
+          },
+          {
+            "id": "m6-q3",
+            "prompt": "Your first AI answer is too long and boring. What's the smartest next move?",
+            "options": [
+              "Give up and close the laptop forever.",
+              "Test & Tweak — ask it to rewrite shorter with an example or clearer style.",
+              "Copy-paste it anyway."
+            ],
+            "answer": 1,
+            "explain": "Yes! Prompting is like tuning a game — tweak it and try again."
+          },
+          {
+            "id": "m6-q4",
+            "prompt": "Which combo is BEST for checking whether an AI fact is real?",
+            "options": [
+              "Ask the same bot 'Are you sure?'",
+              "Check a clickable source link, book, or ask Mario/Gus.",
+              "Trust it because it used sparkles."
+            ],
+            "answer": 1,
+            "explain": "Nailed it! Always verify outside the chat with real sources."
+          },
+          {
+            "id": "m6-q5",
+            "prompt": "What's the #1 rule you should NEVER break when writing a prompt?",
+            "options": [
+              "Never put your real address, passwords, or private family info into it.",
+              "Never say please.",
+              "Never ask a follow-up question."
+            ],
+            "answer": 0,
+            "explain": "Victory Royale! Your Shield Up safety rules protect you everywhere online."
+          }
+        ]
+      },
+      "mission": {
+        "badge": "Final Mission",
+        "title": "Craft Your Super-Prompt!",
+        "steps": [
+          "Grab your printed Prompt Power-Up Cards and Hallucination Bot Comic for backup.",
+          "Write ONE super-prompt below using: (1) a Role, (2) a Specific Goal, and (3) a helpful Example or format.",
+          "Show it to Mario or Gus — once they approve it, tick 'Write Your Own Super-Prompt' below to claim +40 coins and unlock the +100 coin Quest Champion finale!"
+        ],
+        "promptLabel": "Your Boss-Level Super-Prompt:"
       }
     }
   ]
